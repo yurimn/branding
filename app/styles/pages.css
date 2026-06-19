@@ -1,0 +1,216 @@
+.landing {
+  position: relative;
+  overflow: clip;
+  background: var(--color-canvas);
+}
+
+.landing::before {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-veil);
+  background:
+    radial-gradient(ellipse at 24% 42%, rgba(248, 250, 249, 0.9), rgba(248, 250, 249, 0.62) 20%, rgba(248, 250, 249, 0.12) 44%, rgba(248, 250, 249, 0) 66%),
+    radial-gradient(circle at 74% 32%, rgba(244, 201, 93, 0.08), rgba(244, 201, 93, 0) 34%),
+    linear-gradient(180deg, rgba(248, 250, 249, 0.02), rgba(248, 250, 249, 0.24));
+  content: "";
+  pointer-events: none;
+}
+
+.landing-hero {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100svh;
+}
+
+.landing-hero__content {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  min-height: 100svh;
+  width: min(100%, var(--max-page));
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  margin: 0 auto;
+  padding: var(--space-24) var(--gutter) var(--space-20);
+}
+
+.landing-hero__lede {
+  max-width: 620px;
+  color: var(--color-ink-soft);
+  font-size: clamp(1.14rem, 2vw, 1.45rem);
+  line-height: 1.55;
+}
+
+.landing-hero__whisper {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--space-7);
+  z-index: var(--z-content);
+  max-width: 420px;
+  color: rgba(23, 76, 82, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.landing-story {
+  position: relative;
+  z-index: var(--z-content);
+  min-height: 100svh;
+  padding: var(--space-12) var(--gutter) var(--space-32);
+}
+
+.story-panel {
+  position: relative;
+  z-index: var(--z-content);
+  width: min(100%, var(--max-page));
+  margin: 0 auto;
+  padding: 18vh 0;
+}
+
+.story-panel--left {
+  max-width: var(--max-reading);
+  margin-left: max(0px, calc((100vw - var(--max-page)) / 2));
+}
+
+.story-panel--right {
+  max-width: var(--max-narrow);
+  margin-right: max(0px, calc((100vw - var(--max-page)) / 2));
+}
+
+.story-panel--wide {
+  max-width: var(--max-page);
+}
+
+.story-panel--closing {
+  display: grid;
+  max-width: var(--max-reading);
+  min-height: 78svh;
+  align-content: center;
+  padding-bottom: 4vh;
+}
+
+.story-panel h2 {
+  margin-top: 14px;
+}
+
+.story-copy {
+  max-width: var(--max-narrow);
+  margin-top: var(--space-7);
+  color: var(--color-ink-soft);
+  font-size: var(--text-body-large);
+  line-height: var(--leading-relaxed);
+}
+
+.story-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.68fr);
+  gap: var(--space-20);
+  align-items: start;
+  margin-top: 42px;
+}
+
+.statement {
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-statement);
+  line-height: var(--leading-statement);
+}
+
+.line-list {
+  display: grid;
+  gap: 22px;
+  margin-top: 34px;
+}
+
+.line-list p {
+  max-width: 700px;
+  color: var(--color-ink);
+  font-size: clamp(1.24rem, 2.3vw, 1.8rem);
+  line-height: 1.45;
+}
+
+.projects-page {
+  min-height: 100svh;
+  background:
+    linear-gradient(180deg, rgba(220, 237, 234, 0.42), transparent 320px),
+    var(--color-canvas);
+}
+
+.projects-hero {
+  width: min(100%, var(--max-page));
+  margin: 0 auto;
+  padding: 112px var(--gutter) 72px;
+}
+
+.projects-hero h1 {
+  max-width: 880px;
+  margin-top: var(--space-4);
+}
+
+.projects-hero p:not(.eyebrow) {
+  max-width: 640px;
+  margin-top: var(--space-6);
+  font-size: 1.05rem;
+}
+
+.project-list {
+  display: grid;
+  width: min(100%, var(--max-page));
+  gap: var(--space-4);
+  margin: 0 auto;
+  padding: 0 var(--gutter) 120px;
+}
+
+@media (max-width: 860px) {
+  .landing-hero,
+  .landing-hero__content {
+    min-height: 88svh;
+  }
+
+  .story-two-column {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .landing-story {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-24);
+  }
+
+  .story-panel {
+    padding: 13vh 0;
+  }
+
+  .story-panel--left,
+  .story-panel--right,
+  .story-panel--wide,
+  .story-panel--closing {
+    max-width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .landing-hero__content {
+    justify-content: flex-end;
+    padding-bottom: 88px;
+  }
+
+  .landing-hero__whisper {
+    display: none;
+  }
+
+  .story-panel {
+    padding: 11vh 0;
+  }
+
+  .story-copy {
+    font-size: 1.05rem;
+  }
+
+  .line-list p {
+    font-size: 1.14rem;
+  }
+}

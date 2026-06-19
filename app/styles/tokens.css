@@ -1,0 +1,78 @@
+:root {
+  --color-canvas: #f8faf9;
+  --color-surface: #ffffff;
+  --color-ink: #17201f;
+  --color-ink-soft: #42504e;
+  --color-ink-muted: #6f7d79;
+  --color-sea-deep: #174c52;
+  --color-sea-glass: #dcedea;
+  --color-sea-line: #b8d5d0;
+  --color-sun-glint: #f4c95d;
+  --color-sun-soft: #fff2bf;
+  --color-coral-human: #e88673;
+  --color-mist: #eef3f1;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-serif: "New York", "Georgia", "Noto Serif KR", serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+
+  --text-display: clamp(3rem, 7vw, 5.5rem);
+  --text-title: clamp(2.1rem, 4.5vw, 3.5rem);
+  --text-title-compact: clamp(1.8rem, 3vw, 2.6rem);
+  --text-body: 1rem;
+  --text-body-large: clamp(1.1rem, 1.8vw, 1.35rem);
+  --text-statement: clamp(1.55rem, 3vw, 2.6rem);
+  --text-label: 0.78rem;
+
+  --leading-display: 1;
+  --leading-title: 1.1;
+  --leading-body: 1.65;
+  --leading-relaxed: 1.72;
+  --leading-statement: 1.35;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --max-page: 1200px;
+  --max-reading: 760px;
+  --max-narrow: 680px;
+  --gutter: 40px;
+
+  --z-background: 0;
+  --z-veil: 1;
+  --z-content: 2;
+  --z-nav: 5;
+
+  --ease-yoonseul: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 280ms;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --gutter: 28px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --gutter: 20px;
+    --text-display: 2.65rem;
+  }
+}
