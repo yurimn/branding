@@ -58,6 +58,14 @@ vec2 hash2(vec2 p) {
   return vec2(hash(p), hash(p + 19.19));
 }
 
+vec3 gradient5(float t, vec3 c0, vec3 c1, vec3 c2, vec3 c3, vec3 c4) {
+  vec3 color = mix(c0, c1, smoothstep(0.00, 0.24, t));
+  color = mix(color, c2, smoothstep(0.20, 0.48, t));
+  color = mix(color, c3, smoothstep(0.44, 0.74, t));
+  color = mix(color, c4, smoothstep(0.70, 1.00, t));
+  return color;
+}
+
 float sparkleLayer(vec2 p, vec2 scale, float t, float seed) {
   vec2 q = p * scale + vec2(t * 0.12, -t * 0.05 + seed);
   vec2 cell = floor(q);
@@ -85,61 +93,123 @@ void main() {
 
   float t = uTime * mix(0.10, 0.28, uMotion);
   float dist = length(p - pointer);
-  float pointerField = exp(-dist * 4.0);
+  float pointerField = exp(-dist * 11.0);
 
   vec2 drift = vec2(
     fbm(p * 1.35 + vec2(t * 0.56, -t * 0.18)),
     fbm(p * 1.72 + vec2(-t * 0.28, t * 0.42))
   );
 
-  vec2 water = p + (drift - 0.5) * 0.34;
-  water += touchVector * 0.12 * uMotion;
-  water += normalize(p - pointer + 0.0001) * pointerField * 0.045 * uMotion;
+  vec2 horizonWater = p;
+  horizonWater.y += (drift.y - 0.5) * 0.018;
+  horizonWater.x += (drift.x - 0.5) * 0.045;
 
-  float waveA = sin((water.x * 10.0 + water.y * 3.2) + t * 6.8);
-  float waveB = sin((water.x * -7.0 + water.y * 12.5) + t * 4.7);
-  float waveC = sin((water.x * 18.0 - water.y * 7.0) + t * 3.2);
-  float interference = (waveA + waveB + waveC) / 3.0;
+  vec2 fineWater = p + (drift - 0.5) * vec2(0.14, 0.045);
+  fineWater += touchVector * vec2(0.32, 0.12) * uMotion;
+  fineWater += normalize(p - pointer + 0.0001) * pointerField * vec2(0.034, 0.012) * uMotion;
+
+  float waveA = sin((horizonWater.y * 18.0 + horizonWater.x * 0.7) + t * 7.6);
+  float waveB = sin((horizonWater.y * 23.0 - horizonWater.x * 0.9) + t * 5.6);
+  float waveC = sin((horizonWater.y * 32.0 + horizonWater.x * 0.6) + t * 4.2);
+  float waveD = sin((horizonWater.y * 58.0 + horizonWater.x * 0.35) + t * 3.8);
+  float interference = (waveA + waveB + waveC + waveD * 0.55) / 3.55;
   float waveShade = interference * 0.5 + 0.5;
-  float longSwell = sin(water.x * 3.2 + water.y * 1.4 + t * 1.8) * 0.5 + 0.5;
+  float longSwell = sin(horizonWater.y * 4.8 + horizonWater.x * 0.35 + t * 1.9) * 0.5 + 0.5;
+  float crest = smoothstep(0.56, 0.90, waveShade);
+  float trough = smoothstep(0.58, 0.08, waveShade);
+  float rippleA = sin(fineWater.y * 68.0 + fineWater.x * 5.2 + t * 4.8);
+  float rippleB = sin(fineWater.y * 84.0 - fineWater.x * 4.0 + t * 4.1);
+  float rippleC = sin(fineWater.y * 112.0 + fineWater.x * 2.0 + t * 3.1);
+  float rippleShade = (rippleA + rippleB + rippleC * 0.5) * 0.20 + 0.5;
+  float rippleCrest = smoothstep(0.66, 0.94, rippleShade);
+  float rippleTrough = smoothstep(0.58, 0.16, rippleShade);
 
   vec2 surface = (uv - 0.5) * vec2(1.55, 1.0);
   surface += (drift - 0.5) * 0.12;
-  surface += touchVector * 0.18 * uMotion;
-  surface += pointerField * vec2(0.025, -0.012) * uMotion;
+  surface += touchVector * 0.38 * uMotion;
+  surface += pointerField * vec2(0.035, -0.018) * uMotion;
 
   float smallGlints =
-    sparkleLayer(surface, vec2(6.0, 14.0), t, 1.7) * 0.52 +
-    sparkleLayer(surface + vec2(0.11, -0.04), vec2(9.0, 20.0), t, 4.1) * 0.34 +
-    sparkleLayer(surface + vec2(-0.07, 0.08), vec2(13.0, 28.0), t, 8.6) * 0.22;
+    sparkleLayer(surface, vec2(6.0, 18.0), t, 1.7) * 0.70 +
+    sparkleLayer(surface + vec2(0.11, -0.04), vec2(9.0, 26.0), t, 4.1) * 0.52 +
+    sparkleLayer(surface + vec2(-0.07, 0.08), vec2(13.0, 36.0), t, 8.6) * 0.38;
   float fieldMask = smoothstep(0.18, 0.74, fbm(surface * 2.0 + vec2(t * 0.08, -t * 0.04)));
   float glint = smallGlints * fieldMask;
   glint += smoothstep(0.72, 0.98, interference) * 0.08 * fieldMask;
   glint *= smoothstep(0.05, 0.88, uv.y);
-  glint += pow(max(0.0, 1.0 - dist * 2.45), 5.0) * 0.48 * uMotion;
-  glint += touch.b * 0.55 * uMotion;
+  glint += pow(max(0.0, 1.0 - dist * 6.0), 8.0) * 0.18 * uMotion;
+  glint += touch.b * 0.54 * uMotion;
   glint *= uIntensity;
 
-  float depth = fbm(water * 2.3 + t);
+  float depth = fbm(fineWater * 2.3 + t);
   float chapter = smoothstep(0.0, 1.0, uScroll);
-  vec3 daylight = mix(vec3(0.945, 0.982, 0.972), vec3(0.900, 0.965, 0.952), chapter);
-  vec3 seaGlass = mix(vec3(0.420, 0.760, 0.735), vec3(0.240, 0.620, 0.660), chapter);
-  vec3 seaDeep = mix(vec3(0.070, 0.310, 0.340), vec3(0.045, 0.220, 0.300), chapter);
-  vec3 sun = mix(vec3(1.000, 0.850, 0.470), vec3(1.000, 0.760, 0.420), chapter);
+  vec3 daylight = gradient5(
+    chapter,
+    vec3(0.945, 0.982, 0.972),
+    vec3(0.905, 0.978, 0.964),
+    vec3(0.900, 0.950, 0.985),
+    vec3(0.850, 0.885, 0.990),
+    vec3(0.810, 0.845, 0.980)
+  );
+  vec3 seaGlass = gradient5(
+    chapter,
+    vec3(0.420, 0.760, 0.735),
+    vec3(0.330, 0.735, 0.780),
+    vec3(0.350, 0.640, 0.840),
+    vec3(0.360, 0.520, 0.920),
+    vec3(0.340, 0.430, 0.900)
+  );
+  vec3 seaDeep = gradient5(
+    chapter,
+    vec3(0.070, 0.310, 0.340),
+    vec3(0.060, 0.285, 0.390),
+    vec3(0.070, 0.230, 0.470),
+    vec3(0.090, 0.145, 0.520),
+    vec3(0.080, 0.100, 0.500)
+  );
+  vec3 sun = gradient5(
+    chapter,
+    vec3(1.000, 0.850, 0.470),
+    vec3(1.000, 0.820, 0.500),
+    vec3(0.980, 0.780, 0.580),
+    vec3(0.900, 0.760, 0.820),
+    vec3(0.820, 0.790, 1.000)
+  );
+  vec3 blueVioletMist = gradient5(
+    chapter,
+    vec3(0.660, 0.900, 0.870),
+    vec3(0.620, 0.850, 0.930),
+    vec3(0.610, 0.740, 0.980),
+    vec3(0.560, 0.620, 0.980),
+    vec3(0.500, 0.540, 0.960)
+  );
   vec3 coral = vec3(0.910, 0.525, 0.451);
 
   vec3 color = mix(daylight, seaGlass, depth * 0.68 + waveShade * 0.16);
   color = mix(color, seaDeep, smoothstep(0.20, 1.18, length(p)) * (0.18 + chapter * 0.1));
-  color -= seaDeep * (1.0 - waveShade) * 0.11;
-  color += seaGlass * longSwell * 0.08;
+  color = mix(color, blueVioletMist, chapter * smoothstep(0.15, 0.95, uv.y) * 0.16);
+  color -= seaDeep * (1.0 - waveShade) * 0.18;
+  color -= seaDeep * trough * 0.08;
+  color -= seaDeep * rippleTrough * 0.06;
+  color += seaGlass * longSwell * 0.10;
+  color += seaGlass * crest * 0.07;
+  color += seaGlass * rippleCrest * 0.17;
   color += sun * glint * 1.65;
-  color += coral * pointerField * 0.032 * uMotion;
+  color += coral * pointerField * 0.010 * uMotion;
 
   float glow = exp(-length((p - vec2(0.34, 0.08)) * vec2(1.1, 1.8)) * 3.0);
   color += vec3(1.0, 0.86, 0.48) * glow * 0.11 * uIntensity;
 
   float vignette = smoothstep(1.02, 0.08, length(p));
-  color = mix(mix(vec3(0.900, 0.955, 0.945), vec3(0.810, 0.920, 0.925), chapter), color, vignette);
+  vec3 edgeTint = gradient5(
+    chapter,
+    vec3(0.900, 0.955, 0.945),
+    vec3(0.870, 0.940, 0.960),
+    vec3(0.845, 0.900, 0.975),
+    vec3(0.800, 0.835, 0.965),
+    vec3(0.765, 0.790, 0.950)
+  );
+  color = mix(edgeTint, color, vignette);
 
   gl_FragColor = vec4(color, 1.0);
 }
@@ -159,7 +229,7 @@ class TouchTexture {
   private ctx: CanvasRenderingContext2D;
   private points: TouchPoint[] = [];
   private last: { x: number; y: number } | null = null;
-  private maxAge = 58;
+  private maxAge = 74;
   private radius: number;
   readonly texture: THREE.CanvasTexture;
 
@@ -167,7 +237,7 @@ class TouchTexture {
     this.canvas = document.createElement("canvas");
     this.canvas.width = size;
     this.canvas.height = size;
-    this.radius = size * 0.045;
+    this.radius = size * 0.058;
 
     const ctx = this.canvas.getContext("2d");
     if (!ctx) {
@@ -186,7 +256,7 @@ class TouchTexture {
   addPoint(point: { x: number; y: number }) {
     let vx = 0;
     let vy = 0;
-    let force = 0.35;
+    let force = 0.42;
 
     if (this.last) {
       const dx = point.x - this.last.x;
@@ -196,14 +266,14 @@ class TouchTexture {
       if (distance > 0.0001) {
         vx = dx / distance;
         vy = dy / distance;
-        force = Math.min(distance * 18, 1);
+        force = Math.min(distance * 28, 1);
       }
     }
 
     this.last = { x: point.x, y: point.y };
     this.points.push({ x: point.x, y: point.y, age: 0, force, vx, vy });
 
-    if (this.points.length > 90) {
+    if (this.points.length > 130) {
       this.points.shift();
     }
   }
@@ -214,7 +284,7 @@ class TouchTexture {
     this.points = this.points
       .map((point) => {
         const life = 1 - point.age / this.maxAge;
-        const drift = point.force * life * 0.0028;
+        const drift = point.force * life * 0.0046;
 
         return {
           ...point,
@@ -252,15 +322,15 @@ class TouchTexture {
     this.ctx.save();
     this.ctx.shadowOffsetX = offset;
     this.ctx.shadowOffsetY = offset;
-    this.ctx.shadowBlur = this.radius * 1.1;
-    this.ctx.shadowColor = `rgba(${red}, ${green}, ${blue}, ${0.34 * intensity})`;
+    this.ctx.shadowBlur = this.radius * 1.35;
+    this.ctx.shadowColor = `rgba(${red}, ${green}, ${blue}, ${0.48 * intensity})`;
     this.ctx.beginPath();
     this.ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, 1)`;
     this.ctx.ellipse(
       x - offset,
       y - offset,
-      this.radius * 1.55,
-      this.radius * 0.5,
+      this.radius * 1.9,
+      this.radius * 0.62,
       Math.atan2(point.vy, point.vx),
       0,
       Math.PI * 2,

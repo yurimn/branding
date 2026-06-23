@@ -5,6 +5,16 @@ out/
 dist/
 coverage/
 *.tsbuildinfo
+
+# local env
 .env
 .env*.local
+
+# local editor and tooling state
+.idea/
+.vscode/
 .omc/
+
+# logs and deployment caches
+*.log
+.vercel/

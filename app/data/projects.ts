@@ -18,7 +18,7 @@ export const projects: Project[] = [
       "A recently shipped game project. The project list design is intentionally temporary until the whole site direction settles.",
     status: "public",
     role: "Maker",
-    note: "스토어 배포까지 완료한 개인 게임 프로젝트.",
+    note: "A personal game project shipped to the store.",
     href: "https://github.com/yurimn/nemodemic-game",
   },
 ];

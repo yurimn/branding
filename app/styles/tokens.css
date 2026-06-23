@@ -17,7 +17,7 @@
   --font-serif: "New York", "Georgia", "Noto Serif KR", serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
 
-  --text-display: clamp(3rem, 7vw, 5.5rem);
+  --text-display: clamp(2.1rem, 4.3vw, 3.5rem);
   --text-title: clamp(2.1rem, 4.5vw, 3.5rem);
   --text-title-compact: clamp(1.8rem, 3vw, 2.6rem);
   --text-body: 1rem;
@@ -73,6 +73,6 @@
 @media (max-width: 520px) {
   :root {
     --gutter: 20px;
-    --text-display: 2.65rem;
+    --text-display: 2rem;
   }
 }
