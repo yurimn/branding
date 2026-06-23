@@ -4,12 +4,19 @@ import { LandingHero } from "./components/LandingHero";
 import { StoryPanel } from "./components/StoryPanel";
 import { YoonseulBackground } from "./components/YoonseulBackground";
 import { landingHero, landingStory } from "./data/landing";
+import { getVisitorInfo } from "./lib/server/visitor";
 
-export default function Home() {
+export default async function Home() {
+  const visitor = await getVisitorInfo();
+  const heroContent = {
+    ...landingHero,
+    lede: `${visitor.intro} I make things people willingly stay with, and I try not to forget what I love.`,
+  };
+
   return (
     <main className="landing">
       <YoonseulBackground />
-      <LandingHero content={landingHero} />
+      <LandingHero content={heroContent} />
 
       <div className="landing-story">
         {landingStory.map((section) => {
