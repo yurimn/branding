@@ -167,9 +167,9 @@
   min-height: 100svh;
   overflow: clip;
   background:
-    radial-gradient(circle at 70% 14%, rgba(154, 255, 54, 0.1), transparent 28%),
-    radial-gradient(circle at 18% 36%, rgba(255, 63, 75, 0.08), transparent 30%),
-    var(--color-canvas);
+    radial-gradient(circle at 72% 18%, rgba(154, 255, 54, 0.16), transparent 27%),
+    radial-gradient(circle at 18% 28%, rgba(255, 63, 75, 0.13), transparent 28%),
+    linear-gradient(180deg, #d8eee8 0%, #cfe5df 36%, #ebf3f0 56%, var(--color-canvas) 100%);
 }
 
 .nemodemic-page::before {
@@ -177,10 +177,11 @@
   inset: 0;
   z-index: var(--z-veil);
   background:
-    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.12) 0 1px, transparent 2px),
-    radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.18) 0 1px, transparent 2px),
-    radial-gradient(ellipse at 52% 70%, rgba(220, 237, 234, 0.42), rgba(220, 237, 234, 0) 54%);
-  background-size: 92px 92px, 148px 148px, 100% 100%;
+    linear-gradient(90deg, rgba(9, 20, 19, 0.09), rgba(9, 20, 19, 0) 24%, rgba(9, 20, 19, 0.07)),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.18) 0 1px, transparent 2px),
+    radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.24) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 52% 70%, rgba(23, 76, 82, 0.16), rgba(23, 76, 82, 0) 54%);
+  background-size: 100% 100%, 92px 92px, 148px 148px, 100% 100%;
   content: "";
   pointer-events: none;
 }
