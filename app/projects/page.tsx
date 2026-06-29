@@ -4,7 +4,8 @@ import { projects } from "../data/projects";
 
 export const metadata = {
   title: "Work / Yurim Lee",
-  description: "Projects, side quests, and public work by Yurim Lee.",
+  description:
+    "Selected shipped products and interactive work by Yurim Lee.",
 };
 
 export default function ProjectsPage() {
@@ -13,11 +14,11 @@ export default function ProjectsPage() {
       <SiteNav current="projects" staticPosition />
 
       <section className="projects-hero">
-        <p className="eyebrow">Work</p>
-        <h1>Things made, shipped, and still becoming clearer.</h1>
+        <p className="eyebrow">Selected Work</p>
+        <h1>Small products shaped around play, clarity, and care.</h1>
         <p>
-          This page is intentionally simple for now. The project component can
-          change later after the overall site direction settles.
+          A compact record of things I have designed, built, shipped, and kept
+          improving after release.
         </p>
       </section>
 

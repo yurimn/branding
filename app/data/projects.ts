@@ -3,7 +3,7 @@ export type Project = {
   name: string;
   eyebrow: string;
   description: string;
-  status: "public" | "limited" | "private context";
+  status: "Public release" | "Limited release" | "Private context";
   role: string;
   note: string;
   href?: string;
@@ -13,12 +13,12 @@ export const projects: Project[] = [
   {
     slug: "nemodemic",
     name: "Nemodemic",
-    eyebrow: "Game / shipped",
+    eyebrow: "Mobile game / shipped",
     description:
-      "A recently shipped game project. The project list design is intentionally temporary until the whole site direction settles.",
-    status: "public",
-    role: "Maker",
-    note: "A personal game project shipped to the store.",
-    href: "https://github.com/yurimn/nemodemic-game",
+      "A turn-based mobile puzzle where each move changes the infection map. Built and shipped for iOS and Android.",
+    status: "Public release",
+    role: "Design · Unity · Release",
+    note: "Directional virus spread, vaccine routing, level progress, and short-session mobile play.",
+    href: "/nemodemic",
   },
 ];
