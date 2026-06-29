@@ -7,6 +7,7 @@ export type Project = {
   role: string;
   note: string;
   href?: string;
+  referenceHref?: string;
 };
 
 export const projects: Project[] = [
@@ -20,5 +21,6 @@ export const projects: Project[] = [
     role: "Design · Unity · Release",
     note: "Directional virus spread, vaccine routing, level progress, and short-session mobile play.",
     href: "/nemodemic",
+    referenceHref: "https://github.com/yurimn/nemodemic-game",
   },
 ];

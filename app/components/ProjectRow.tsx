@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { KeyboardEvent, MouseEvent } from "react";
 import type { Project } from "../data/projects";
 
 type ProjectRowProps = {
@@ -7,8 +10,7 @@ type ProjectRowProps = {
 };
 
 export function ProjectRow({ project }: ProjectRowProps) {
-  const isInternalLink = project.href?.startsWith("/");
-  const actionLabel = isInternalLink ? "Open project" : "View reference";
+  const router = useRouter();
   const logo =
     project.slug === "nemodemic"
       ? {
@@ -18,9 +20,34 @@ export function ProjectRow({ project }: ProjectRowProps) {
           height: 56,
         }
       : null;
+  const canOpenProject = Boolean(project.href);
+
+  function openProject() {
+    if (!project.href) return;
+    router.push(project.href);
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (!canOpenProject) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+
+    event.preventDefault();
+    openProject();
+  }
+
+  function stopReferenceClick(event: MouseEvent<HTMLAnchorElement>) {
+    event.stopPropagation();
+  }
 
   return (
-    <article className="project-row">
+    <article
+      className={`project-row${canOpenProject ? " project-row--clickable" : ""}`}
+      onClick={openProject}
+      onKeyDown={handleKeyDown}
+      role={canOpenProject ? "link" : undefined}
+      tabIndex={canOpenProject ? 0 : undefined}
+      aria-label={canOpenProject ? `Open ${project.name}` : undefined}
+    >
       <div>
         {logo ? (
           <div className="project-row__logo">
@@ -51,19 +78,15 @@ export function ProjectRow({ project }: ProjectRowProps) {
             <dd>{project.note}</dd>
           </div>
         </dl>
-        {project.href && isInternalLink ? (
-          <Link className="project-row__action" href={project.href}>
-            {actionLabel}
-          </Link>
-        ) : null}
-        {project.href && !isInternalLink ? (
+        {project.referenceHref ? (
           <a
-            className="project-row__action"
-            href={project.href}
+            className="project-row__reference"
+            href={project.referenceHref}
+            onClick={stopReferenceClick}
             target="_blank"
             rel="noreferrer"
           >
-            {actionLabel}
+            View reference
           </a>
         ) : null}
       </div>
