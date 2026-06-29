@@ -17,12 +17,21 @@ type LandingHeroProps = {
 };
 
 export function LandingHero({ content }: LandingHeroProps) {
+  const titleLines = content.title.split("\n");
+
   return (
     <section className="landing-hero" aria-labelledby="hero-title">
       <SiteNav current="home" />
       <div className="landing-hero__content">
         <p className="eyebrow">{content.eyebrow}</p>
-        <h1 id="hero-title">{content.title}</h1>
+        <h1 id="hero-title">
+          {titleLines.map((line, index) => (
+            <span key={line}>
+              {line}
+              {index < titleLines.length - 1 ? <br /> : null}
+            </span>
+          ))}
+        </h1>
         <p className="landing-hero__lede">{content.lede}</p>
         <ButtonLink href={content.cta.href}>{content.cta.label}</ButtonLink>
       </div>
