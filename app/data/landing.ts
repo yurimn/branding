@@ -2,15 +2,15 @@ import type { LandingHeroContent } from "../components/LandingHero";
 import type { StoryPanelAlign } from "../components/StoryPanel";
 
 export const landingHero: LandingHeroContent = {
-  eyebrow: "이유림 / Product Developer",
-  title: "상상한 것을\n제품으로\n끝까지 만든다",
+  eyebrow: "Yurim Lee / Product Developer",
+  title: "Build fast.\nShip real.\nStay curious.",
   lede:
-    "문제의 구조를 읽고, 빠르게 만들고, 실제 사용자 앞에서 안정적으로 운영하는 일을 좋아합니다. 웹과 앱, 실시간 기능, AI 워크플로우를 넘나들며 사람들이 머무는 경험을 설계합니다.",
+    "I design product systems across web, mobile, AI workflows, and live operations. Details stay in Korean below because the work happened close to real users, teams, and launches.",
   cta: {
     href: "/projects",
-    label: "작업물 보러가기",
+    label: "View work",
   },
-  whisper: "DARE TO MAKE / SHIP TO LEARN / STAY WITH USERS",
+  whisper: "PRODUCT SYSTEMS / WEB + MOBILE / AI-NATIVE WORKFLOW",
 };
 
 export type LandingStorySection =

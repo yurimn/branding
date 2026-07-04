@@ -16,7 +16,10 @@ export default function Home() {
           <div className="resume-section__header">
             <span className="resume-section__number">01</span>
             <p className="eyebrow">Education</p>
-            <h2 id="education-title">깊게 파고드는 기반</h2>
+            <h2 id="education-title">Learning Curve</h2>
+            <p className="resume-section__copy">
+              문제를 구조화하고 오래 붙잡는 힘을 만든 시간입니다.
+            </p>
           </div>
           <div className="resume-list">
             {resumeEducation.map((item) => (
@@ -35,24 +38,30 @@ export default function Home() {
           <div className="resume-section__header">
             <span className="resume-section__number">02</span>
             <p className="eyebrow">Experience</p>
-            <h2 id="experience-title">상상을 서비스로 바꾼 시간</h2>
+            <h2 id="experience-title">Work Timeline</h2>
+            <p className="resume-section__copy">
+              빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며 개선했습니다.
+            </p>
           </div>
-          <div className="resume-list resume-list--wide">
+          <div className="resume-timeline">
             {resumeExperience.map((item) => (
-              <article className="resume-entry resume-entry--stack" key={item.company}>
-                <div className="resume-entry__topline">
-                  <div>
+              <article className="timeline-item timeline-item--experience" key={item.company}>
+                <div className="timeline-date">
+                  <time>{item.period}</time>
+                </div>
+                <div className="timeline-dot" aria-hidden="true" />
+                <div className="timeline-card">
+                  <div className="timeline-card__header">
                     <p className="resume-role">{item.role}</p>
                     <h3>{item.company}</h3>
                   </div>
-                  <time>{item.period}</time>
+                  <p className="resume-summary">{item.summary}</p>
+                  <ul className="resume-highlights">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="resume-summary">{item.summary}</p>
-                <ul className="resume-highlights">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
               </article>
             ))}
           </div>
@@ -62,16 +71,22 @@ export default function Home() {
           <div className="resume-section__header">
             <span className="resume-section__number">03</span>
             <p className="eyebrow">Awards</p>
-            <h2 id="awards-title">문제를 끝까지 풀어낸 증거</h2>
+            <h2 id="awards-title">Proof of Depth</h2>
+            <p className="resume-section__copy">
+              알고리즘, 데이터베이스, 연구와 문제 해결에서 쌓은 기록입니다.
+            </p>
           </div>
-          <div className="award-list">
+          <div className="resume-timeline resume-timeline--compact">
             {resumeAwards.map((award) => (
-              <article className="award-item" key={award.title}>
-                <div>
+              <article className="timeline-item timeline-item--award" key={award.title}>
+                <div className="timeline-date">
+                  <time>{award.date}</time>
+                </div>
+                <div className="timeline-dot" aria-hidden="true" />
+                <div className="timeline-card">
                   <h3>{award.title}</h3>
                   <p>{award.organization}</p>
                 </div>
-                <time>{award.date}</time>
               </article>
             ))}
           </div>
@@ -81,7 +96,10 @@ export default function Home() {
           <div className="resume-section__header">
             <span className="resume-section__number">04</span>
             <p className="eyebrow">Projects</p>
-            <h2 id="projects-title">혼자서도 출시까지</h2>
+            <h2 id="projects-title">Shipped Things</h2>
+            <p className="resume-section__copy">
+              작은 아이디어를 실제 스토어와 웹사이트까지 연결합니다.
+            </p>
           </div>
           <Link href="/nemodemic" className="resume-project-card">
             <div className="resume-project-card__icon" aria-hidden="true">
