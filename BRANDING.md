@@ -1,10 +1,5 @@
 # branding.md
 
-# You Were Already Enough
-
-너는 그때도 충분히 좋은 사람이었어.
-
-이 문서는 내가 어떤 사람인지 잊지 않기 위한 문서다.
 
 ## Identity
 
