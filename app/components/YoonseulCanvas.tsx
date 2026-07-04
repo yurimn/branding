@@ -475,7 +475,7 @@ export function YoonseulCanvas({
 
   return (
     <div
-      className={`yoonseul-background yoonseul-background--${variant}`}
+      className="fixed inset-0 z-[var(--z-background)] bg-canvas"
       aria-hidden="true"
     >
       <Canvas
@@ -489,6 +489,7 @@ export function YoonseulCanvas({
       >
         <ShimmerPlane reducedMotion={reducedMotion} intensity={intensity} />
       </Canvas>
+      <div className="pointer-events-none absolute inset-0 hidden bg-canvas/70 backdrop-saturate-[0.72] dark:block" />
     </div>
   );
 }

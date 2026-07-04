@@ -19,11 +19,13 @@
     "postcss": "8.5.15"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.2",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@types/three": "0.180.0",
     "playwright": "^1.61.0",
+    "tailwindcss": "^4.3.2",
     "typescript": "latest"
   }
 }

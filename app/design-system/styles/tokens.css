@@ -1,4 +1,4 @@
-:root {
+@theme {
   --color-canvas: #f8faf9;
   --color-surface: #ffffff;
   --color-ink: #17201f;
@@ -12,11 +12,27 @@
   --color-coral-human: #e88673;
   --color-mist: #eef3f1;
 
-  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-sans:
+    ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+    "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
   --font-serif: "New York", "Georgia", "Noto Serif KR", serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
 
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  --shadow-yoonseul-soft: 0 10px 24px rgba(23, 76, 82, 0.12);
+
+  --ease-yoonseul: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 520px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+}
+
+:root {
   --text-display: clamp(2.1rem, 4.3vw, 3.5rem);
   --text-title: clamp(2.1rem, 4.5vw, 3.5rem);
   --text-title-compact: clamp(1.8rem, 3vw, 2.6rem);
@@ -46,9 +62,6 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  --radius-sm: 8px;
-  --radius-pill: 999px;
-
   --max-page: 1200px;
   --max-reading: 760px;
   --max-narrow: 680px;
@@ -59,9 +72,47 @@
   --z-content: 2;
   --z-nav: 5;
 
-  --ease-yoonseul: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 160ms;
   --duration-normal: 280ms;
+
+  color-scheme: light;
+}
+
+:root.dark,
+.dark {
+  --color-canvas: #101817;
+  --color-surface: #17201f;
+  --color-ink: #edf7f4;
+  --color-ink-soft: #bdd1cb;
+  --color-ink-muted: #8ba6a0;
+  --color-sea-deep: #9bd6ce;
+  --color-sea-glass: #203936;
+  --color-sea-line: #31534e;
+  --color-sun-glint: #f2cf72;
+  --color-sun-soft: #3c3420;
+  --color-coral-human: #f0a092;
+  --color-mist: #14211f;
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --color-canvas: #101817;
+    --color-surface: #17201f;
+    --color-ink: #edf7f4;
+    --color-ink-soft: #bdd1cb;
+    --color-ink-muted: #8ba6a0;
+    --color-sea-deep: #9bd6ce;
+    --color-sea-glass: #203936;
+    --color-sea-line: #31534e;
+    --color-sun-glint: #f2cf72;
+    --color-sun-soft: #3c3420;
+    --color-coral-human: #f0a092;
+    --color-mist: #14211f;
+
+    color-scheme: dark;
+  }
 }
 
 @media (max-width: 860px) {
