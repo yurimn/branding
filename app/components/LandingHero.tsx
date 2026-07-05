@@ -1,5 +1,6 @@
 import { ButtonLink } from "./ButtonLink";
 import { SiteNav } from "./SiteNav";
+import type { Ref } from "react";
 
 export type LandingHeroContent = {
   eyebrow: string;
@@ -14,15 +15,17 @@ export type LandingHeroContent = {
 
 type LandingHeroProps = {
   content: LandingHeroContent;
+  ref?: Ref<HTMLElement>;
 };
 
-export function LandingHero({ content }: LandingHeroProps) {
+export function LandingHero({ content, ref }: LandingHeroProps) {
   const titleLines = content.title.split("\n");
 
   return (
     <section
       className="relative isolate z-[var(--z-content)] min-h-svh after:pointer-events-none after:absolute after:bottom-[10vh] after:right-[-4vw] after:z-[var(--z-veil)] after:content-['SYSTEMS'] after:text-[clamp(3.4rem,12vw,9rem)] after:font-[820] after:leading-[0.8] after:text-sea-deep/5"
       aria-labelledby="hero-title"
+      ref={ref}
     >
       <SiteNav current="home" />
       <div className="yds-page-width relative z-[var(--z-content)] flex min-h-svh flex-col justify-center gap-[24px] py-[96px] pb-[80px] max-xs:justify-end max-xs:pb-[88px]">
