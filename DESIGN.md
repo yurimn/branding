@@ -73,13 +73,13 @@ Design should not:
 
 ## Brand Translation
 
-| Brand Value | UX Translation | UI Translation |
-| --- | --- | --- |
-| Stay | People voluntarily spend time | Calm pacing, breathable sections, no urgency |
-| Beauty | The first moment feels quietly memorable | A strong first visual, restrained type, precise spacing |
-| Curiosity | Visitors discover instead of being told | Progressive disclosure, fragments, layered meaning |
-| Maker | Development is one tool among many | Work/process appears as evidence, not as status display |
-| Calm confidence | No need to prove too hard | Minimal CTAs, low-noise surfaces, exact language |
+| Brand Value     | UX Translation                           | UI Translation                                          |
+| --------------- | ---------------------------------------- | ------------------------------------------------------- |
+| Stay            | People voluntarily spend time            | Calm pacing, breathable sections, no urgency            |
+| Beauty          | The first moment feels quietly memorable | A strong first visual, restrained type, precise spacing |
+| Curiosity       | Visitors discover instead of being told  | Progressive disclosure, fragments, layered meaning      |
+| Maker           | Development is one tool among many       | Work/process appears as evidence, not as status display |
+| Calm confidence | No need to prove too hard                | Minimal CTAs, low-noise surfaces, exact language        |
 
 ---
 
@@ -186,20 +186,20 @@ must not become a generic blue portfolio site.
 
 ## Core Tokens
 
-| Token | Hex | Role |
-| --- | --- | --- |
-| `canvas` | `#F8FAF9` | Primary page background, soft daylight |
-| `canvas-clear` | `#FFFFFF` | Clean surfaces, readable content bands |
-| `ink` | `#17201F` | Primary text |
-| `ink-soft` | `#42504E` | Secondary text |
-| `ink-muted` | `#6F7D79` | Captions, metadata, quiet labels |
-| `sea-deep` | `#174C52` | Deep emphasis, footer, selected dark moments |
-| `sea-glass` | `#DCEDEA` | Soft section background, hover wash |
-| `sea-line` | `#B8D5D0` | Borders, dividers, hairlines |
-| `sun-glint` | `#F4C95D` | Small highlights, shimmer, selected accent |
-| `sun-soft` | `#FFF2BF` | Gentle highlight background |
-| `coral-human` | `#E88673` | Human warmth, rare secondary accent |
-| `mist` | `#EEF3F1` | Alternate surface, subtle depth |
+| Token          | Hex       | Role                                         |
+| -------------- | --------- | -------------------------------------------- |
+| `canvas`       | `#F8FAF9` | Primary page background, soft daylight       |
+| `canvas-clear` | `#FFFFFF` | Clean surfaces, readable content bands       |
+| `ink`          | `#17201F` | Primary text                                 |
+| `ink-soft`     | `#42504E` | Secondary text                               |
+| `ink-muted`    | `#6F7D79` | Captions, metadata, quiet labels             |
+| `sea-deep`     | `#174C52` | Deep emphasis, footer, selected dark moments |
+| `sea-glass`    | `#DCEDEA` | Soft section background, hover wash          |
+| `sea-line`     | `#B8D5D0` | Borders, dividers, hairlines                 |
+| `sun-glint`    | `#F4C95D` | Small highlights, shimmer, selected accent   |
+| `sun-soft`     | `#FFF2BF` | Gentle highlight background                  |
+| `coral-human`  | `#E88673` | Human warmth, rare secondary accent          |
+| `mist`         | `#EEF3F1` | Alternate surface, subtle depth              |
 
 ## Usage Rules
 
@@ -234,22 +234,23 @@ Korean and English without looking like a tech template.
 Use system-first fonts unless the project deliberately imports web fonts.
 
 ```css
---font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text",
-  "Inter", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+--font-sans:
+  ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
+  "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 --font-serif: "New York", "Georgia", "Noto Serif KR", serif;
 --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
 ```
 
 ## Type Roles
 
-| Role | Size | Weight | Line Height | Usage |
-| --- | ---: | ---: | ---: | --- |
-| Display | 64-88px desktop / 40-52px mobile | 520-620 | 0.98-1.05 | Name, first emotional statement |
-| Section Title | 36-48px desktop / 28-34px mobile | 560 | 1.08-1.15 | Major sections |
-| Body Large | 21-24px desktop / 18-20px mobile | 400 | 1.55 | Personal statements |
-| Body | 16-18px | 400 | 1.65 | Main reading text |
-| Caption | 13-14px | 450 | 1.45 | Labels, metadata, small context |
-| Mono Label | 12-13px | 500 | 1.4 | Technical fragments, timestamps, tags |
+| Role          |                             Size |  Weight | Line Height | Usage                                 |
+| ------------- | -------------------------------: | ------: | ----------: | ------------------------------------- |
+| Display       | 64-88px desktop / 40-52px mobile | 520-620 |   0.98-1.05 | Name, first emotional statement       |
+| Section Title | 36-48px desktop / 28-34px mobile |     560 |   1.08-1.15 | Major sections                        |
+| Body Large    | 21-24px desktop / 18-20px mobile |     400 |        1.55 | Personal statements                   |
+| Body          |                          16-18px |     400 |        1.65 | Main reading text                     |
+| Caption       |                          13-14px |     450 |        1.45 | Labels, metadata, small context       |
+| Mono Label    |                          12-13px |     500 |         1.4 | Technical fragments, timestamps, tags |
 
 ## Typography Rules
 
@@ -281,17 +282,17 @@ Use system-first fonts unless the project deliberately imports web fonts.
 
 Use an 8px-based spacing system.
 
-| Token | Value | Usage |
-| --- | ---: | --- |
-| `space-1` | 4px | Fine alignment |
-| `space-2` | 8px | Small gaps |
-| `space-3` | 12px | Label groups |
-| `space-4` | 16px | Component padding |
-| `space-6` | 24px | Paragraph groups |
-| `space-8` | 32px | Card and block spacing |
-| `space-12` | 48px | Section internal rhythm |
-| `space-16` | 64px | Section separation |
-| `space-24` | 96px | Major section separation |
+| Token      | Value | Usage                    |
+| ---------- | ----: | ------------------------ |
+| `space-1`  |   4px | Fine alignment           |
+| `space-2`  |   8px | Small gaps               |
+| `space-3`  |  12px | Label groups             |
+| `space-4`  |  16px | Component padding        |
+| `space-6`  |  24px | Paragraph groups         |
+| `space-8`  |  32px | Card and block spacing   |
+| `space-12` |  48px | Section internal rhythm  |
+| `space-16` |  64px | Section separation       |
+| `space-24` |  96px | Major section separation |
 | `space-32` | 128px | Hero and chapter spacing |
 
 ## Layout Principles
@@ -716,7 +717,7 @@ Voice should be calm, friendly, and reflective.
 Use a calm but visible focus ring:
 
 ```css
-outline: 2px solid #F4C95D;
+outline: 2px solid #f4c95d;
 outline-offset: 3px;
 ```
 

@@ -1,37 +1,54 @@
+"use client";
+
 import Link from "next/link";
-import { cn } from "../design-system/utils/cn";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { cn } from "../utils/cn";
 import { ThemeToggle } from "./ThemeToggle";
 
-type SiteNavProps = {
-  current?: "home" | "projects";
-  staticPosition?: boolean;
-};
+export function SiteNav() {
+  const pathname = usePathname();
+  const [isPastHomeHero, setIsPastHomeHero] = useState(false);
+  const isHome = pathname === "/";
+  const isElevated = !isHome || isPastHomeHero;
 
-export function SiteNav({ current, staticPosition = false }: SiteNavProps) {
+  useEffect(() => {
+    if (!isHome) {
+      setIsPastHomeHero(false);
+      return;
+    }
+
+    function updateNavState() {
+      setIsPastHomeHero(window.scrollY >= window.innerHeight * 0.4);
+    }
+
+    updateNavState();
+    window.addEventListener("scroll", updateNavState, { passive: true });
+    window.addEventListener("resize", updateNavState);
+
+    return () => {
+      window.removeEventListener("scroll", updateNavState);
+      window.removeEventListener("resize", updateNavState);
+    };
+  }, [isHome]);
+
   return (
     <nav
       className={cn(
-        "z-[var(--z-nav)] flex w-[min(100%,var(--max-page))] items-center justify-between px-[var(--gutter)] py-[28px]",
-        staticPosition
-          ? "static mx-auto"
-          : "absolute left-1/2 top-0 -translate-x-1/2",
+        "fixed top-0 left-0 z-[var(--z-nav)] w-full transition-[background-color,border-color,box-shadow] duration-[160ms] ease-[var(--ease-yoonseul)]",
+        isElevated
+          ? "border-sea-line/30 bg-canvas/54 border-b backdrop-blur-[18px]"
+          : "border-b border-transparent bg-transparent",
       )}
       aria-label="Primary navigation"
     >
-      <Link
-        href="/"
-        className="text-[0.88rem] font-[520] no-underline text-ink"
-        aria-current={current === "home" ? "page" : undefined}
-      >
-        Yurim Lee
-      </Link>
-      <div className="flex items-center gap-[8px]">
+      <div className="mx-auto flex w-[min(100%,var(--max-page))] items-center justify-between px-[var(--gutter)] py-[14px]">
         <Link
-          href="/projects"
-          className="inline-flex min-h-[44px] items-center rounded-pill border border-sea-line/70 bg-surface/45 px-[16px] text-[0.88rem] font-[520] text-ink-soft no-underline backdrop-blur-[18px] transition-[background-color,color,border-color] duration-[160ms] ease-[var(--ease-yoonseul)] hover:bg-sea-glass/75 hover:text-ink"
-          aria-current={current === "projects" ? "page" : undefined}
+          href="/"
+          className="text-ink text-[0.88rem] font-[520] no-underline"
+          aria-current={isHome ? "page" : undefined}
         >
-          Work
+          Yurim Lee
         </Link>
         <ThemeToggle />
       </div>

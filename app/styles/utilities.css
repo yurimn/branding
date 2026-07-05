@@ -22,7 +22,11 @@
 @utility yds-glass-line {
   border: 1px solid rgba(139, 177, 169, 0.28);
   background:
-    linear-gradient(135deg, rgba(248, 250, 249, 0.42), rgba(220, 237, 234, 0.18)),
+    linear-gradient(
+      135deg,
+      rgba(248, 250, 249, 0.42),
+      rgba(220, 237, 234, 0.18)
+    ),
     rgba(255, 255, 255, 0.18);
 }
 

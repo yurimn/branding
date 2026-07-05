@@ -404,7 +404,9 @@ function ShimmerPlane({
       }
     };
 
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, {
+      passive: true,
+    });
     return () => window.removeEventListener("pointermove", handlePointerMove);
   }, [reducedMotion]);
 
@@ -414,7 +416,10 @@ function ShimmerPlane({
         document.documentElement.scrollHeight - window.innerHeight,
         1,
       );
-      scrollProgress.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      scrollProgress.current = Math.min(
+        Math.max(window.scrollY / maxScroll, 0),
+        1,
+      );
     };
 
     updateScroll();
@@ -475,7 +480,7 @@ export function YoonseulCanvas({
 
   return (
     <div
-      className="fixed inset-0 z-[var(--z-background)] bg-canvas"
+      className="bg-canvas fixed inset-0 z-[var(--z-background)]"
       aria-hidden="true"
     >
       <Canvas
@@ -489,7 +494,7 @@ export function YoonseulCanvas({
       >
         <ShimmerPlane reducedMotion={reducedMotion} intensity={intensity} />
       </Canvas>
-      <div className="pointer-events-none absolute inset-0 hidden bg-canvas/70 backdrop-saturate-[0.72] dark:block" />
+      <div className="bg-canvas/70 pointer-events-none absolute inset-0 hidden backdrop-saturate-[0.72] dark:block" />
     </div>
   );
 }

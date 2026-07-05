@@ -1,6 +1,5 @@
 # branding.md
 
-
 ## Identity
 
 나는 Maker다.

@@ -3,6 +3,12 @@ export type Project = {
   name: string;
   eyebrow: string;
   description: string;
+  logo?: {
+    alt: string;
+    height: number;
+    src: string;
+    width: number;
+  };
   status: "Public release" | "Limited release" | "Private context";
   role: string;
   note: string;
@@ -17,6 +23,12 @@ export const projects: Project[] = [
     eyebrow: "Mobile game / shipped",
     description:
       "A turn-based mobile puzzle where each move changes the infection map. Built and shipped for iOS and Android.",
+    logo: {
+      src: "/nemodemic/green-mini.png",
+      alt: "Nemodemic",
+      width: 56,
+      height: 56,
+    },
     status: "Public release",
     role: "Design · Unity · Release",
     note: "Directional virus spread, vaccine routing, level progress, and short-session mobile play.",

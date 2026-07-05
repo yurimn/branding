@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { HomeSnapScroll } from "./HomeSnapScroll";
@@ -9,13 +8,17 @@ import {
   AwardTimelineCard,
   EducationTimelineCard,
   ExperienceTimelineCard,
-  roleClass,
-  timelineTitleClass,
+  ProjectCard,
 } from "./TimelineCards";
 import { Timeline, TimelineItem } from "./Timeline";
 import { YoonseulBackground } from "./YoonseulBackground";
 import { landingHero } from "../data/landing";
-import { resumeAwards, resumeEducation, resumeExperience } from "../data/resume";
+import { projects } from "../data/projects";
+import {
+  resumeAwards,
+  resumeEducation,
+  resumeExperience,
+} from "../data/resume";
 
 const sectionClass =
   "grid grid-cols-[minmax(220px,0.32fr)_minmax(0,1fr)] gap-[56px] border-t border-sea-line/30 py-[80px] max-md:grid-cols-1 max-md:gap-[28px] max-md:py-[40px]";
@@ -29,6 +32,7 @@ const sectionCopyClass =
 export function HomePageContent() {
   const heroRef = useRef<HTMLElement | null>(null);
   const firstSectionRef = useRef<HTMLElement | null>(null);
+  const featuredProject = projects[0];
 
   return (
     <main className="yds-page-shell">
@@ -72,7 +76,8 @@ export function HomePageContent() {
               Work Timeline
             </h2>
             <p className={sectionCopyClass}>
-              빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며 개선했습니다.
+              빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며
+              개선했습니다.
             </p>
           </div>
           <Timeline>
@@ -111,7 +116,10 @@ export function HomePageContent() {
           </Timeline>
         </section>
 
-        <section className={`${sectionClass} pb-[80px]`} aria-labelledby="projects-title">
+        <section
+          className={`${sectionClass} pb-[80px]`}
+          aria-labelledby="projects-title"
+        >
           <div className={sectionHeaderClass}>
             <span className={sectionNumberClass}>04</span>
             <p className="yds-eyebrow">Projects</p>
@@ -122,36 +130,15 @@ export function HomePageContent() {
               작은 아이디어를 실제 스토어와 웹사이트까지 연결합니다.
             </p>
           </div>
-          <div>
-            <Link
-              href="/nemodemic"
-              className="yds-glass-line grid grid-cols-[92px_minmax(0,1fr)] items-center gap-[24px] rounded-sm p-[24px] text-inherit no-underline transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-x-[3px] hover:border-sea-deep/25 hover:bg-sea-glass/25 max-xs:grid-cols-[64px_minmax(0,1fr)] max-xs:gap-[16px] max-xs:p-[16px]"
-            >
-              <div
-                className="grid h-[76px] w-[76px] place-items-center rounded-[22px] border border-sea-deep/20 bg-canvas/55 shadow-[inset_0_1px_14px_rgba(255,255,255,0.68)] max-xs:h-[58px] max-xs:w-[58px] max-xs:rounded-[18px]"
-                aria-hidden="true"
-              >
-                <Image
-                  src="/nemodemic/green-mini.png"
-                  alt=""
-                  width={78}
-                  height={78}
-                  sizes="78px"
-                  className="h-[54px] w-[54px] object-contain saturate-[1.16] contrast-[1.08] max-xs:h-[42px] max-xs:w-[42px]"
-                />
-              </div>
-              <div className="grid gap-[8px]">
-                <p className={roleClass}>Mobile Game / Personal Project</p>
-                <h3 className={timelineTitleClass}>네모데믹</h3>
-                <p className="leading-[1.65] text-ink-soft">
-                  격자 위에서 전염을 막고 생존을 설계하는 전략 퍼즐 게임입니다.
-                  기획부터 개발, 스토어 출시와 브랜딩 페이지까지 직접 만들었습니다.
-                </p>
-              </div>
-            </Link>
+          <div className="grid gap-[24px]">
+            <Timeline showLine={false}>
+              <TimelineItem date="Shipped">
+                <ProjectCard project={featuredProject} titleAs="h3" />
+              </TimelineItem>
+            </Timeline>
             <Link
               href="/projects"
-              className="mt-[24px] inline-flex min-h-[46px] w-fit items-center gap-[12px] rounded-pill border border-sea-deep/65 bg-ink px-[16px] py-[11px] text-[0.92rem] font-[540] text-surface no-underline transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-x-[6px] hover:bg-sea-deep active:translate-x-[2px] active:translate-y-px"
+              className="rounded-pill border-sea-deep/65 bg-ink text-surface hover:bg-sea-deep inline-flex min-h-[46px] w-fit items-center gap-[12px] border px-[16px] py-[11px] text-[0.92rem] font-[540] no-underline transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-x-[6px] active:translate-x-[2px] active:translate-y-px"
               aria-label="프로젝트 목록으로 이동"
             >
               <span>프로젝트 더 보기</span>
