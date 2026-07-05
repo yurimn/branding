@@ -3,6 +3,7 @@ export type Project = {
   name: string;
   eyebrow: string;
   description: string;
+  featured?: boolean;
   logo?: {
     alt: string;
     height: number;
@@ -23,6 +24,7 @@ export const projects: Project[] = [
     eyebrow: "Mobile game / shipped",
     description:
       "A turn-based mobile puzzle where each move changes the infection map. Built and shipped for iOS and Android.",
+    featured: true,
     logo: {
       src: "/nemodemic/green-mini.png",
       alt: "Nemodemic",

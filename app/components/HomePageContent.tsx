@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode, Ref } from "react";
 import { useRef } from "react";
 import { HomeSnapScroll } from "./HomeSnapScroll";
 import { LandingHero } from "./LandingHero";
@@ -29,10 +30,51 @@ const sectionTitleClass =
   "mt-[16px] max-w-[300px] text-[clamp(1.85rem,4vw,3.15rem)] font-[720] leading-none text-ink max-md:max-w-[620px] max-xs:text-[clamp(1.72rem,10vw,2.65rem)]";
 const sectionCopyClass =
   "mt-[16px] max-w-[280px] text-[0.9rem] leading-[1.68] text-ink-muted max-md:max-w-[560px]";
+
+type HomeSectionProps = {
+  children: ReactNode;
+  copy: string;
+  id: string;
+  eyebrow: string;
+  number: string;
+  ref?: Ref<HTMLElement>;
+  title: string;
+  compactBottom?: boolean;
+};
+
+function HomeSection({
+  children,
+  compactBottom = false,
+  copy,
+  eyebrow,
+  id,
+  number,
+  ref,
+  title,
+}: HomeSectionProps) {
+  return (
+    <section
+      className={compactBottom ? `${sectionClass} pb-[80px]` : sectionClass}
+      aria-labelledby={id}
+      ref={ref}
+    >
+      <div className={sectionHeaderClass}>
+        <span className={sectionNumberClass}>{number}</span>
+        <p className="yds-eyebrow">{eyebrow}</p>
+        <h2 className={sectionTitleClass} id={id}>
+          {title}
+        </h2>
+        <p className={sectionCopyClass}>{copy}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
+
 export function HomePageContent() {
   const heroRef = useRef<HTMLElement | null>(null);
   const firstSectionRef = useRef<HTMLElement | null>(null);
-  const featuredProject = projects[0];
+  const featuredProjects = projects.filter((project) => project.featured);
 
   return (
     <main className="yds-page-shell">
@@ -41,21 +83,14 @@ export function HomePageContent() {
       <LandingHero content={landingHero} ref={heroRef} />
 
       <div className="yds-page-width relative z-[var(--z-content)] grid gap-[32px] py-[48px] pb-[128px] max-md:gap-[48px] max-md:pt-[24px] max-md:pb-[96px]">
-        <section
-          className={sectionClass}
-          aria-labelledby="education-title"
+        <HomeSection
+          copy="문제를 구조화하고 오래 붙잡는 힘을 만든 시간입니다."
+          eyebrow="Education"
+          id="education-title"
+          number="01"
           ref={firstSectionRef}
+          title="Learning Curve"
         >
-          <div className={sectionHeaderClass}>
-            <span className={sectionNumberClass}>01</span>
-            <p className="yds-eyebrow">Education</p>
-            <h2 className={sectionTitleClass} id="education-title">
-              Learning Curve
-            </h2>
-            <p className={sectionCopyClass}>
-              문제를 구조화하고 오래 붙잡는 힘을 만든 시간입니다.
-            </p>
-          </div>
           <Timeline className="gap-[16px]">
             {resumeEducation.map((item) => (
               <TimelineItem date={item.period} key={item.school}>
@@ -66,20 +101,15 @@ export function HomePageContent() {
               </TimelineItem>
             ))}
           </Timeline>
-        </section>
+        </HomeSection>
 
-        <section className={sectionClass} aria-labelledby="experience-title">
-          <div className={sectionHeaderClass}>
-            <span className={sectionNumberClass}>02</span>
-            <p className="yds-eyebrow">Experience</p>
-            <h2 className={sectionTitleClass} id="experience-title">
-              Work Timeline
-            </h2>
-            <p className={sectionCopyClass}>
-              빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며
-              개선했습니다.
-            </p>
-          </div>
+        <HomeSection
+          copy="빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며 개선했습니다."
+          eyebrow="Experience"
+          id="experience-title"
+          number="02"
+          title="Work Timeline"
+        >
           <Timeline>
             {resumeExperience.map((item) => (
               <TimelineItem date={item.period} key={item.company}>
@@ -91,19 +121,15 @@ export function HomePageContent() {
               </TimelineItem>
             ))}
           </Timeline>
-        </section>
+        </HomeSection>
 
-        <section className={sectionClass} aria-labelledby="awards-title">
-          <div className={sectionHeaderClass}>
-            <span className={sectionNumberClass}>03</span>
-            <p className="yds-eyebrow">Awards</p>
-            <h2 className={sectionTitleClass} id="awards-title">
-              Proof of Depth
-            </h2>
-            <p className={sectionCopyClass}>
-              알고리즘, 데이터베이스, 연구와 문제 해결에서 쌓은 기록입니다.
-            </p>
-          </div>
+        <HomeSection
+          copy="알고리즘, 데이터베이스, 연구와 문제 해결에서 쌓은 기록입니다."
+          eyebrow="Awards"
+          id="awards-title"
+          number="03"
+          title="Proof of Depth"
+        >
           <Timeline className="gap-[16px]">
             {resumeAwards.map((award) => (
               <TimelineItem date={award.date} key={award.title}>
@@ -114,27 +140,23 @@ export function HomePageContent() {
               </TimelineItem>
             ))}
           </Timeline>
-        </section>
+        </HomeSection>
 
-        <section
-          className={`${sectionClass} pb-[80px]`}
-          aria-labelledby="projects-title"
+        <HomeSection
+          compactBottom
+          copy="작은 아이디어를 실제 스토어와 웹사이트까지 연결합니다."
+          eyebrow="Projects"
+          id="projects-title"
+          number="04"
+          title="Shipped Things"
         >
-          <div className={sectionHeaderClass}>
-            <span className={sectionNumberClass}>04</span>
-            <p className="yds-eyebrow">Projects</p>
-            <h2 className={sectionTitleClass} id="projects-title">
-              Shipped Things
-            </h2>
-            <p className={sectionCopyClass}>
-              작은 아이디어를 실제 스토어와 웹사이트까지 연결합니다.
-            </p>
-          </div>
           <div className="grid gap-[24px]">
             <Timeline showLine={false}>
-              <TimelineItem date="Shipped">
-                <ProjectCard project={featuredProject} titleAs="h3" />
-              </TimelineItem>
+              {featuredProjects.map((project) => (
+                <TimelineItem date="Shipped" key={project.slug}>
+                  <ProjectCard project={project} titleAs="h3" />
+                </TimelineItem>
+              ))}
             </Timeline>
             <Link
               href="/projects"
@@ -145,7 +167,7 @@ export function HomePageContent() {
               <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </section>
+        </HomeSection>
       </div>
     </main>
   );
