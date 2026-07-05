@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode, Ref } from "react";
 import { useRef } from "react";
 import { HomeSnapScroll } from "./HomeSnapScroll";
@@ -74,13 +73,25 @@ function HomeSection({
 export function HomePageContent() {
   const heroRef = useRef<HTMLElement | null>(null);
   const firstSectionRef = useRef<HTMLElement | null>(null);
+  const projectsSectionRef = useRef<HTMLElement | null>(null);
   const featuredProjects = projects.filter((project) => project.featured);
+
+  function scrollToProjects() {
+    projectsSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }
 
   return (
     <main className="yds-page-shell">
       <HomeSnapScroll firstSectionRef={firstSectionRef} heroRef={heroRef} />
       <YoonseulBackground />
-      <LandingHero content={landingHero} ref={heroRef} />
+      <LandingHero
+        content={landingHero}
+        onCtaClick={scrollToProjects}
+        ref={heroRef}
+      />
 
       <div className="yds-page-width relative z-[var(--z-content)] grid gap-[32px] py-[48px] pb-[128px] max-md:gap-[48px] max-md:pt-[24px] max-md:pb-[96px]">
         <HomeSection
@@ -148,25 +159,16 @@ export function HomePageContent() {
           eyebrow="Projects"
           id="projects-title"
           number="04"
+          ref={projectsSectionRef}
           title="Shipped Things"
         >
-          <div className="grid gap-[24px]">
-            <Timeline showLine={false}>
-              {featuredProjects.map((project) => (
-                <TimelineItem date="Shipped" key={project.slug}>
-                  <ProjectCard project={project} titleAs="h3" />
-                </TimelineItem>
-              ))}
-            </Timeline>
-            <Link
-              href="/projects"
-              className="rounded-pill border-sea-deep/65 bg-ink text-surface hover:bg-sea-deep inline-flex min-h-[46px] w-fit items-center gap-[12px] border px-[16px] py-[11px] text-[0.92rem] font-[540] no-underline transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-x-[6px] active:translate-x-[2px] active:translate-y-px"
-              aria-label="프로젝트 목록으로 이동"
-            >
-              <span>프로젝트 더 보기</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+          <Timeline showLine={false}>
+            {featuredProjects.map((project) => (
+              <TimelineItem date="Shipped" key={project.slug}>
+                <ProjectCard project={project} titleAs="h3" />
+              </TimelineItem>
+            ))}
+          </Timeline>
         </HomeSection>
       </div>
     </main>

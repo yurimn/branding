@@ -1,4 +1,3 @@
-import { ButtonLink } from "./ButtonLink";
 import type { Ref } from "react";
 
 export type LandingHeroContent = {
@@ -6,7 +5,6 @@ export type LandingHeroContent = {
   title: string;
   lede: string;
   cta: {
-    href: string;
     label: string;
   };
   whisper: string;
@@ -14,10 +12,11 @@ export type LandingHeroContent = {
 
 type LandingHeroProps = {
   content: LandingHeroContent;
+  onCtaClick?: () => void;
   ref?: Ref<HTMLElement>;
 };
 
-export function LandingHero({ content, ref }: LandingHeroProps) {
+export function LandingHero({ content, onCtaClick, ref }: LandingHeroProps) {
   const titleLines = content.title.split("\n");
 
   return (
@@ -47,7 +46,13 @@ export function LandingHero({ content, ref }: LandingHeroProps) {
         <p className="text-ink-soft max-w-[680px] text-[clamp(0.98rem,1.2vw,1.1rem)] leading-[1.55]">
           {content.lede}
         </p>
-        <ButtonLink href={content.cta.href}>{content.cta.label}</ButtonLink>
+        <button
+          className="rounded-pill border-sea-deep/80 bg-ink text-surface shadow-yoonseul-soft hover:bg-sea-deep inline-flex min-h-[46px] w-fit items-center justify-center border px-[18px] py-[12px] text-[0.95rem] font-[540] transition-[background-color,border-color,color,transform,box-shadow] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-y-[-2px] active:translate-y-px"
+          onClick={onCtaClick}
+          type="button"
+        >
+          {content.cta.label}
+        </button>
       </div>
       <p
         className="text-sea-deep/70 max-xs:hidden absolute right-[var(--gutter)] bottom-[28px] z-[var(--z-content)] max-w-[420px] font-mono text-[0.75rem]"

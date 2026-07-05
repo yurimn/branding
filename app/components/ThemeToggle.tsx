@@ -38,45 +38,81 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      className="rounded-pill border-sea-line/55 bg-surface/36 text-ink-soft hover:border-sea-deep/35 hover:bg-sea-glass/55 hover:text-ink inline-grid h-[36px] w-[36px] place-items-center border backdrop-blur-[18px] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] active:translate-y-px"
+      className="rounded-pill border-sea-line/55 bg-surface/36 hover:border-sea-deep/35 hover:bg-sea-glass/55 text-ink-soft relative inline-flex h-[32px] w-[58px] items-center border p-[3px] backdrop-blur-[18px] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] active:translate-y-px"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-checked={theme === "dark"}
+      role="switch"
     >
-      {theme === "dark" ? (
-        <svg
-          aria-hidden="true"
-          className="h-[16px] w-[16px]"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.8"
-          viewBox="0 0 24 24"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-      ) : (
-        <svg
-          aria-hidden="true"
-          className="h-[16px] w-[16px]"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.8"
-          viewBox="0 0 24 24"
-        >
-          <path d="M20.99 13.02A8.5 8.5 0 0 1 10.98 3.01a7.5 7.5 0 1 0 10.01 10.01Z" />
-        </svg>
-      )}
+      <span
+        className="rounded-pill bg-surface shadow-yoonseul-soft text-ink absolute top-[3px] left-[3px] grid h-[24px] w-[24px] place-items-center transition-transform duration-[180ms] ease-[var(--ease-yoonseul)] data-[theme=dark]:translate-x-[26px]"
+        data-theme={theme}
+      >
+        {theme === "dark" ? (
+          <svg
+            aria-hidden="true"
+            className="h-[13px] w-[13px]"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.9"
+            viewBox="0 0 24 24"
+          >
+            <path d="M20.99 13.02A8.5 8.5 0 0 1 10.98 3.01a7.5 7.5 0 1 0 10.01 10.01Z" />
+          </svg>
+        ) : (
+          <svg
+            aria-hidden="true"
+            className="h-[13px] w-[13px]"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.9"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        )}
+      </span>
+      <span className="sr-only">
+        {theme === "dark" ? "Dark mode" : "Light mode"}
+      </span>
+      <svg
+        aria-hidden="true"
+        className="ml-[5px] h-[11px] w-[11px] opacity-55"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+        viewBox="0 0 24 24"
+      >
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2" />
+        <path d="M12 20v2" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        className="mr-[5px] ml-auto h-[11px] w-[11px] opacity-55"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.8"
+        viewBox="0 0 24 24"
+      >
+        <path d="M20.99 13.02A8.5 8.5 0 0 1 10.98 3.01a7.5 7.5 0 1 0 10.01 10.01Z" />
+      </svg>
     </button>
   );
 }

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { YoonseulBackground } from "../components/YoonseulBackground";
+import { YoonseulBackground } from "../../components/YoonseulBackground";
 
 const nemodemicLinks = [
   {

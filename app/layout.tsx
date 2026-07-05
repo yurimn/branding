@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SiteNav } from "./components/SiteNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,10 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body>
-        <SiteNav />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
