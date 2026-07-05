@@ -21,8 +21,8 @@ import {
 } from "../data/resume";
 
 const sectionClass =
-  "grid grid-cols-[minmax(220px,0.32fr)_minmax(0,1fr)] gap-[56px] border-t border-sea-line/30 py-[80px] max-md:grid-cols-1 max-md:gap-[28px] max-md:py-[40px]";
-const sectionHeaderClass = "sticky top-[32px] self-start max-md:static";
+  "scroll-mt-[96px] grid grid-cols-[minmax(220px,0.32fr)_minmax(0,1fr)] gap-[56px] border-t border-sea-line/30 py-[80px] max-md:scroll-mt-[84px] max-md:grid-cols-1 max-md:gap-[28px] max-md:py-[40px]";
+const sectionHeaderClass = "sticky top-[88px] self-start max-md:static";
 const sectionNumberClass =
   "mb-[16px] block font-mono text-[clamp(1.9rem,4.8vw,3.7rem)] font-[720] leading-[0.8] text-sea-deep/15 max-xs:text-[2.35rem]";
 const sectionTitleClass =
@@ -160,11 +160,11 @@ export function HomePageContent() {
           id="projects-title"
           number="04"
           ref={projectsSectionRef}
-          title="Shipped Things"
+          title="Project Archive"
         >
           <Timeline showLine={false}>
             {featuredProjects.map((project) => (
-              <TimelineItem date="Shipped" key={project.slug}>
+              <TimelineItem key={project.slug} showMarker={false}>
                 <ProjectCard project={project} titleAs="h3" />
               </TimelineItem>
             ))}

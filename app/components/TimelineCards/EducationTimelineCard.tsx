@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { TimelineCard } from "../Timeline";
 import { timelineTitleClass } from "./cardStyles";
+import { TimelineCard } from "./TimelineCard";
 
 type EducationTimelineCardProps = {
   children?: ReactNode;

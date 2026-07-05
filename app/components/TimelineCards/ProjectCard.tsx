@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "../../data/projects";
 import { cn } from "../../utils/cn";
-import { TimelineCard } from "../Timeline";
+import { TimelineCard } from "./TimelineCard";
 
 type ProjectCardProps = {
   project: Project;
@@ -20,11 +20,7 @@ export function ProjectCard({ project, titleAs = "h2" }: ProjectCardProps) {
 
   return (
     <TimelineCard
-      className={cn(
-        "relative",
-        canOpenProject &&
-          "hover:shadow-yoonseul-soft cursor-pointer active:translate-y-px",
-      )}
+      className={cn("relative", canOpenProject && "cursor-pointer")}
     >
       {project.href ? (
         <Link
@@ -73,7 +69,7 @@ export function ProjectCard({ project, titleAs = "h2" }: ProjectCardProps) {
             target="_blank"
             rel="noreferrer"
           >
-            View reference
+            Github
           </a>
         ) : null}
       </div>
