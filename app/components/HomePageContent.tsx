@@ -5,6 +5,14 @@ import Link from "next/link";
 import { useRef } from "react";
 import { HomeSnapScroll } from "./HomeSnapScroll";
 import { LandingHero } from "./LandingHero";
+import {
+  AwardTimelineCard,
+  EducationTimelineCard,
+  ExperienceTimelineCard,
+  roleClass,
+  timelineTitleClass,
+} from "./TimelineCards";
+import { Timeline, TimelineItem } from "./Timeline";
 import { YoonseulBackground } from "./YoonseulBackground";
 import { landingHero } from "../data/landing";
 import { resumeAwards, resumeEducation, resumeExperience } from "../data/resume";
@@ -18,23 +26,6 @@ const sectionTitleClass =
   "mt-[16px] max-w-[300px] text-[clamp(1.85rem,4vw,3.15rem)] font-[720] leading-none text-ink max-md:max-w-[620px] max-xs:text-[clamp(1.72rem,10vw,2.65rem)]";
 const sectionCopyClass =
   "mt-[16px] max-w-[280px] text-[0.9rem] leading-[1.68] text-ink-muted max-md:max-w-[560px]";
-const linePanelClass =
-  "yds-glass-line rounded-sm border-l border-l-sea-line/35 p-[20px] pl-[24px]";
-const timelineClass =
-  "relative grid gap-[28px] before:absolute before:bottom-[14px] before:left-[158px] before:top-[14px] before:w-px before:bg-[linear-gradient(180deg,rgba(23,76,82,0),rgba(23,76,82,0.18)_12%,rgba(23,76,82,0.14)_88%,rgba(23,76,82,0))] before:content-[''] max-md:before:left-[112px] max-xs:gap-[20px] max-xs:before:left-[7px]";
-const timelineItemClass =
-  "relative grid grid-cols-[128px_60px_minmax(0,1fr)] items-start gap-[16px] max-md:grid-cols-[82px_36px_minmax(0,1fr)] max-md:gap-[12px] max-xs:grid-cols-[14px_minmax(0,1fr)] max-xs:gap-[16px]";
-const timelineDateClass =
-  "pt-[8px] text-right font-mono text-[0.76rem] font-[620] leading-[1.4] text-sea-deep/65 max-md:text-[0.68rem] max-xs:col-start-2 max-xs:row-start-1 max-xs:p-0 max-xs:text-left";
-const timelineDotClass =
-  "relative z-[1] mx-auto mt-[12px] h-[9px] w-[9px] rounded-pill border-2 border-canvas bg-sea-deep shadow-[0_0_0_1px_rgba(23,76,82,0.18),0_0_0_7px_rgba(220,237,234,0.5)] max-xs:col-start-1 max-xs:row-span-2 max-xs:row-start-1 max-xs:mt-[5px] max-xs:h-[11px] max-xs:w-[11px]";
-const timelineCardClass =
-  "grid gap-[16px] rounded-sm border-l border-sea-line/35 bg-[linear-gradient(90deg,rgba(220,237,234,0.22),rgba(248,250,249,0))] py-[24px] pl-[24px] transition-[background-color,border-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-x-[3px] hover:border-sea-deep/30 hover:bg-[linear-gradient(90deg,rgba(220,237,234,0.34),rgba(248,250,249,0))] max-xs:col-start-2 max-xs:py-[16px] max-xs:pl-[20px]";
-const timelineTitleClass =
-  "text-[clamp(1.14rem,1.55vw,1.45rem)] font-[650] leading-[1.2] text-ink";
-const roleClass =
-  "mb-[8px] font-mono text-[0.78rem] font-[560] text-sea-deep";
-
 export function HomePageContent() {
   const heroRef = useRef<HTMLElement | null>(null);
   const firstSectionRef = useRef<HTMLElement | null>(null);
@@ -61,22 +52,16 @@ export function HomePageContent() {
               문제를 구조화하고 오래 붙잡는 힘을 만든 시간입니다.
             </p>
           </div>
-          <div className="grid gap-[20px]">
+          <Timeline className="gap-[16px]">
             {resumeEducation.map((item) => (
-              <article
-                className={`${linePanelClass} flex items-start justify-between gap-[24px] max-xs:flex-col`}
-                key={item.school}
-              >
-                <div>
-                  <h3 className={timelineTitleClass}>{item.school}</h3>
-                  <p className="leading-[1.65] text-ink-soft">{item.program}</p>
-                </div>
-                <time className="shrink-0 font-mono text-[0.82rem] text-sea-deep/70">
-                  {item.period}
-                </time>
-              </article>
+              <TimelineItem date={item.period} key={item.school}>
+                <EducationTimelineCard
+                  program={item.program}
+                  school={item.school}
+                />
+              </TimelineItem>
             ))}
-          </div>
+          </Timeline>
         </section>
 
         <section className={sectionClass} aria-labelledby="experience-title">
@@ -90,38 +75,17 @@ export function HomePageContent() {
               빠르게 만들고, 배포하고, 실제 지표와 사용자 반응을 보며 개선했습니다.
             </p>
           </div>
-          <div className={timelineClass}>
+          <Timeline>
             {resumeExperience.map((item) => (
-              <article className={timelineItemClass} key={item.company}>
-                <div className={timelineDateClass}>
-                  <time>{item.period}</time>
-                </div>
-                <div className={timelineDotClass} aria-hidden="true" />
-                <div className={timelineCardClass}>
-                  <div className="grid gap-[8px]">
-                    <p className={roleClass}>{item.role}</p>
-                    <h3 className={timelineTitleClass}>{item.company}</h3>
-                  </div>
-                  <p className="max-w-[820px] leading-[1.65] text-ink-soft">
-                    {item.summary}
-                  </p>
-                  <ul className="grid gap-[16px] text-ink-soft">
-                    {item.highlights.map((highlight, index) => (
-                      <li
-                        className="grid grid-cols-[42px_minmax(0,1fr)] gap-[16px] leading-[1.65]"
-                        key={highlight}
-                      >
-                        <span className="font-mono text-[0.8rem] font-[700] text-sea-deep/35">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span>{highlight}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
+              <TimelineItem date={item.period} key={item.company}>
+                <ExperienceTimelineCard
+                  company={item.company}
+                  role={item.role}
+                  summary={item.summary}
+                />
+              </TimelineItem>
             ))}
-          </div>
+          </Timeline>
         </section>
 
         <section className={sectionClass} aria-labelledby="awards-title">
@@ -135,22 +99,16 @@ export function HomePageContent() {
               알고리즘, 데이터베이스, 연구와 문제 해결에서 쌓은 기록입니다.
             </p>
           </div>
-          <div className={`${timelineClass} gap-[16px]`}>
+          <Timeline className="gap-[16px]">
             {resumeAwards.map((award) => (
-              <article className={timelineItemClass} key={award.title}>
-                <div className={timelineDateClass}>
-                  <time>{award.date}</time>
-                </div>
-                <div className={timelineDotClass} aria-hidden="true" />
-                <div className={`${timelineCardClass} gap-[8px] py-[16px]`}>
-                  <h3 className={timelineTitleClass}>{award.title}</h3>
-                  <p className="leading-[1.65] text-ink-soft">
-                    {award.organization}
-                  </p>
-                </div>
-              </article>
+              <TimelineItem date={award.date} key={award.title}>
+                <AwardTimelineCard
+                  organization={award.organization}
+                  title={award.title}
+                />
+              </TimelineItem>
             ))}
-          </div>
+          </Timeline>
         </section>
 
         <section className={`${sectionClass} pb-[80px]`} aria-labelledby="projects-title">
