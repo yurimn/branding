@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@react-three/fiber": "latest",
+    "@vercel/analytics": "^2.0.1",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",
