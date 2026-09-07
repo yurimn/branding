@@ -1,6 +1,6 @@
 ---
 name: Yoonseul Design System
-version: 4.0
+version: 4.2
 owner: Yurim Lee
 source_of_truth:
   - BRANDING.md
@@ -18,8 +18,8 @@ stack:
 
 This document defines how Yurim Lee should appear in digital form.
 
-The current product is a personal branding site with resume evidence and one
-featured shipped project. It is not a generic portfolio grid, a SaaS landing
+The current product is a personal branding site with resume evidence and a
+project archive. It is not a generic portfolio grid, a SaaS landing
 page, or a resume template. It should feel like meeting a thoughtful maker whose
 brightness is visible first and whose depth is discovered through the timeline
 and project details.
@@ -36,7 +36,7 @@ The active routes are:
 - `/api/visitor`: visitor count API
 
 There is intentionally no `/projects` page right now. The home page already has
-one featured project section, and the hero `View work` action scrolls directly
+a project archive section, and the hero `View work` action scrolls directly
 to section `04 Projects`.
 
 Route files live under `app/(routes)` so route concerns are separated from
@@ -49,7 +49,10 @@ The home page is a guided scroll through four sections after the hero.
 1. `Education`: learning foundation
 2. `Experience`: work timeline
 3. `Awards`: proof of depth
-4. `Projects`: featured shipped work
+4. `Projects`: Nemodemic, followed by Flutter Study, KUKU train, 어깨동무,
+   and MatKor contest problem setting in reverse chronological order.
+   Dates, roles and technologies for these four entries come from the user's
+   public Notion portfolio. Nemodemic retains its dedicated detail page.
 
 The first viewport is a branding moment. It should feel atmospheric, spacious,
 and distinct from the timeline content. A small scroll or the `View work` CTA
@@ -98,6 +101,7 @@ The design system is implemented in `app/styles`.
 - `base.css`: global element defaults
 - `utilities.css`: project-specific Tailwind utilities
 - `index.css`: Tailwind entrypoint and style imports
+- `ocean.css`: fixed water canvas, static fallback and shared footer
 
 Shared utility functions live in `app/utils`.
 
@@ -130,6 +134,7 @@ Rules:
 - Letter spacing is `0` by default.
 - Avoid ultra-thin text for important content.
 - Keep Korean body copy relaxed with enough line height.
+- All visible text is at least 14px; body text is 16px or larger.
 - Use mono labels for dates, roles, and quiet metadata only.
 
 ## 7. Layout
@@ -144,9 +149,11 @@ Use the tokenized layout system:
 Page sections should be open layouts, not nested cards. Cards are allowed for
 repeated items such as timeline entries and project previews.
 
-The header is fixed. Non-hero states use translucent background, blur, and a
-bottom border. The home hero is the only state where the header may be fully
-transparent.
+The header is fixed and shared in the root layout. It uses a quiet translucent
+background, blur and bottom border on every route. Only the theme switch has
+client state; route changes retain the header and the single ocean canvas.
+The visitor counter is currently hidden and does not send frontend count requests;
+remote DB setup is deferred. Keep its API implementation available for later activation.
 
 Sticky section headers must account for the fixed header height.
 
@@ -159,12 +166,23 @@ Timeline layout is split from timeline cards.
 - `TimelineCards/*TimelineCard.tsx` files wrap the shared card frame for each
   content type.
 
-All timeline cards should share the same hover behavior. Project cards should
-not invent a separate hover effect.
+All timeline cards share a calm background-color fade and a soft 2px teal left
+edge on mouse hover or keyboard focus. Blend sea-deep at 18% with sea-line for
+the active edge; do not add an inset shadow or thicken the border on hover.
+Keep all cards stationary. Nemodemic uses exactly the same background,
+border and left-edge hover treatment as the other cards. There is no special
+background emphasis, enclosing border or offset card shadow.
+Its top-right link arrow moves 2px diagonally on card hover or link keyboard focus;
+reduced-motion users get a static arrow. Colors come from theme tokens,
+and hover treatments only run on devices with a fine pointer and hover support.
 
-The `04 Projects` section hides both the timeline line and marker while keeping
-their layout slots. This keeps the project card aligned with the other timeline
-cards without showing unnecessary timeline decoration.
+The `04 Projects` section retains dates, the timeline line and pixel-circle markers,
+including Nemodemic (`2026.02 - 현재`). All five projects share the timeline frame.
+Hovering a card also highlights its own pixel-circle marker by swapping its
+sea-deep and sea-glass fills, with a small 2px pixel shadow. Use only the existing
+teal/mint palette here; do not add yellow marker accents. Keyboard focus on a card link
+activates the same highlight. This is shared across education, experience, awards
+and projects through CSS, with no new animation loop or React state.
 
 ## 9. Components
 
@@ -173,9 +191,8 @@ cards without showing unnecessary timeline decoration.
 The header should stay small and quiet.
 
 - Fixed at the top
-- Transparent only on the home hero
-- Blur + bottom border everywhere else
-- No `/projects` nav link while there is only one featured project
+- Translucent background, blur and a subtle bottom border on every route
+- The home `View work` action leads to the project archive; no separate `/projects` route
 - Theme control uses a switch-style light/dark toggle
 
 ### Hero CTA
@@ -195,14 +212,55 @@ branches.
 
 Project cards include:
 
-- logo, when available
+- a 64px logo frame above the eyebrow, using the shared logo data; all icons
+  fill the 18px rounded frame with `object-cover`, without inner padding
 - eyebrow
 - project name
 - description
 - role
+- stack
 - status
 - focus
 - optional reference link
+
+All project cards keep their descriptions, roles, stacks, images and links visible.
+There is no collapse or hover-to-expand interaction. Project titles share the
+resume timeline title style and Pretendard font. Nemodemic retains its
+`/nemodemic` detail route; other projects have no extra detail routes.
+어깨동무 includes both GitHub and Google Play links.
+Flutter Study uses the official Flutter logomark. KUKU train and 어깨동무 use
+the user's supplied images; 어깨동무 shows only its small app icon, not the
+large phone preview. The contest entry uses an original code-document icon.
+
+Cards with a detail `href` retain the shared frame styling and a permanently
+visible `View project` link with a pixel arrow at the top right beside the logo.
+Currently only Nemodemic has this
+treatment. Its whole-card mouse link is excluded from keyboard/assistive navigation
+to avoid duplicating the visible detail link; external source links remain separate.
+
+### Education Logos
+
+Education cards use the official school marks stored in `public/schools`.
+Use the same 64px frame and 18px corners as project icons, with a white backing
+to preserve the original mark colors in both themes. School marks use
+`object-contain` and 4px padding so the complete crest or wordmark stays visible.
+Sources: [Korea University](https://www.korea.ac.kr/ko/373/subview.do) and
+[Sejong Academy of Science and Arts](https://sasa.sjeduhs.kr/sasa-s/ss/schulSymbol/selectSongSymbolInfo.do?mi=6349).
+
+### Award Paper Links
+
+Award entries may include an optional paper link. The KCC 2023 award opens the
+user-supplied PDF at `/papers/kcc2023.pdf` in a new tab, using the shared sea-colored
+text-link treatment and a 44px minimum touch target.
+
+### Experience Site Previews
+
+Experience entries may include a `SitePreview` bookmark beneath the original
+company summary. Show the public site's sharing image, service title, short
+description and domain in one external link that opens in a new tab.
+Use theme surfaces, sea borders and the existing pixel arrow; images sit beside
+the text on desktop and above it on mobile. Sharing images are stored locally,
+with no live iframe or runtime metadata request. Do not add separate company logos.
 
 ### Nemodemic Page
 
@@ -247,3 +305,66 @@ Avoid:
 - generic developer portfolio phrases
 - overexplaining every interaction
 - resume bullet density on the landing page
+
+## 12. Ocean Canvas (September 2026)
+
+The original layout, content order and Yoonseul palette remain. The previous
+Playground redesign has been removed. One fixed canvas in the root layout
+renders procedural water using Three.js and a fullscreen GLSL shader.
+
+- Directional waves form the surface; small highlights suggest reflected light.
+- Pointer motion emits expanding, decaying ripples and gently shifts the light.
+- Light mode uses pale teal daylight; dark mode uses deep teal and cool highlights.
+  Theme changes interpolate the shader palette, following the saved/system theme.
+- Water is strongest on the right of the hero and becomes quieter behind the
+  timeline as the visitor scrolls, retaining 32% of the hero's reveal strength
+  in both renderers so the water remains visible. On small screens its contrast is reduced.
+- Rendering is capped at 30 fps and 1.5 DPR (1.25 on mobile), paused in hidden
+  tabs, and static for reduced-motion users. Touch does not interfere with scrolling.
+- If WebGL2 cannot initialize, Canvas 2D evaluates the live procedural water field
+  with theme changes and pointer-driven surface ripples. Expensive lighting samples
+  are computed at 6 Hz and interpolated on every animation frame, keeping the
+  surface itself alive without displaying the samples as discrete steps.
+  The calculation buffer is 120px high (300px width cap); display width is capped
+  at 960px, independent of Retina pixel density.
+- Both paths pause in hidden tabs and respect reduced motion. Both stop ambient
+  rendering after the hero has scrolled away, redrawing only for scrolling,
+  resizing or theme changes. No graphics-setting change is required from visitors.
+- Preserve the live surface behavior. Do not replace it with moving or deforming
+  a frozen water texture; the user explicitly rejected that visual change.
+- Context loss switches to Canvas 2D; context restoration resumes WebGL. CSS is
+  the last fallback when neither canvas API is available.
+
+References for interaction and water rendering, with an independently written shader:
+[Evan Wallace / WebGL Water](https://madebyevan.com/webgl-water/) and
+[Pavel Dobryakov / WebGL Fluid Simulation](https://github.com/PavelDoGreat/WebGL-Fluid-Simulation).
+The former demonstrates reflection, refraction and ripples; the latter demonstrates
+pointer-driven fluid interaction. This background uses a lightweight procedural
+approximation, not their full fluid simulation or raytraced renderer.
+
+## 13. Pixel Typography And Details (September 2026)
+
+The user requested a gentle pixel character while retaining the existing layout
+and shared component structure. The water renderer and its performance settings
+are unchanged by this visual update.
+
+- Large page and section headings: NeoDunggeunmo, regular, without synthetic bold.
+- Project titles, including Nemodemic: Pretendard, matching experience card titles.
+- Korean body text and resume card titles: Pretendard Variable. Keep body copy
+  at 16px or above and avoid splitting Korean words when space allows.
+- Small English labels and dates keep the existing monospace font stack.
+- The hero identity label is plain text, without a border or badge background.
+- 20px pixel-circle timeline markers with a small highlight, 2px card corners,
+  a pixel sparkle in the header and
+  a small solid-offset CTA shadow carry the pixel character across components.
+- Surface fills derive from theme tokens in both light and dark mode.
+- Fonts are self-hosted in `public/fonts`, with their OFL license files.
+
+Font sources: [NeoDunggeunmo](https://github.com/neodgm/neodgm-webfont) and
+[Pretendard](https://github.com/orioncactus/pretendard).
+
+Project source: the user's [public portfolio](https://yurim-portfolio.notion.site/1263a91c909e80cfb369dacd43248733).
+The extracted 어깨동무 phone mockup is no longer displayed; `together.webp` is
+the user-supplied app icon. KUKU train's logo is the image attached in chat.
+Flutter's unmodified logomark comes from the [official brand assets](https://flutter.dev/brand).
+The full source PDF stays in the ignored local artifacts directory.

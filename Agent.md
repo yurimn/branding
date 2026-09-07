@@ -8,7 +8,7 @@ It combines:
 
 - a yoonseul-inspired first impression
 - a concise resume timeline
-- a featured shipped project, Nemodemic
+- a project archive with Nemodemic, app/web projects, teaching and problem setting
 - a small visitor API
 
 The site should communicate taste, curiosity, and evidence of making. It should
@@ -48,8 +48,21 @@ home page `04 Projects` section.
   need.
 - All timeline cards should use `TimelineCards/TimelineCard.tsx` for their
   shared frame and hover behavior.
-- Keep the fixed header small. It is transparent only on the home hero and uses
-  blur + bottom border elsewhere.
+- Keep the fixed header small, with translucent fill, blur and a quiet border.
+- `app/layout.tsx` owns the shared header and ocean canvas. The visitor footer
+  and its frontend requests are disabled while remote DB setup is deferred.
+  Header navigation is a server component; only the theme switch is interactive.
+- The original home and Nemodemic layouts and shared components are retained.
+  The user approved pixel-inspired typography and visual details; see DESIGN.md.
+  Do not revive the discarded Playground design.
+- All visible text is at least 14px, with body text at 16px or larger.
+- Preserve the original company summary copy restored at the user's explicit request.
+  Do not expand it with internal project details, architecture, screens, code or
+  unpublished metrics from the resume source.
+- The ocean uses one Three.js fullscreen shader. Respect reduced motion, pause
+  in hidden tabs, and use the Canvas 2D water renderer when WebGL is unavailable.
+  Never require visitors to change graphics settings to see the background.
+- Visitor counts persist in SQLite locally. See `VISITORS.md` for remote DB setup.
 
 ## Formatting
 
@@ -63,6 +76,10 @@ npm run format:check
 ```
 
 Run `npm run lint` and `npm run build` after meaningful code changes.
+
+`npm run dev` uses Webpack. Next 16.2.9's Turbopack development server crashed
+locally with `RangeError: Map maximum size exceeded` in AsyncHook tracking.
+Keep the Webpack workaround until a verified upstream fix is available.
 
 ## Commit Convention
 
