@@ -19,3 +19,7 @@ next-env.d.ts
 # logs and deployment caches
 *.log
 .vercel/
+
+# Persistent local visitor data and local verification artifacts
+.data/
+.artifacts/
