@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { YoonseulBackground } from "../../components/YoonseulBackground";
 
 const nemodemicLinks = [
   {
@@ -69,9 +68,7 @@ const nemodemicPanel =
 
 export default function NemodemicPage() {
   return (
-    <main className="yds-page-shell text-ink min-h-svh bg-[linear-gradient(180deg,rgba(238,246,238,0.58),rgba(220,237,234,0.3)_52%,rgba(248,250,249,0.9)),var(--color-canvas)]">
-      <YoonseulBackground />
-
+    <main id="main-content" className="yds-page-shell text-ink min-h-svh">
       <section
         className="yds-page-width max-xs:pt-[104px] max-xs:pb-[44px] relative z-[var(--z-content)] grid min-h-svh grid-cols-[minmax(0,0.95fr)_minmax(360px,0.78fr)] items-center gap-[80px] pt-[132px] pb-[72px] max-md:grid-cols-1 max-md:gap-[32px] max-md:pt-[118px]"
         aria-labelledby="nemodemic-title"
@@ -104,7 +101,7 @@ export default function NemodemicPage() {
             aria-label="Download links"
           >
             <a
-              className="rounded-pill inline-flex min-h-[46px] items-center border border-[#66af24]/60 bg-[#7ce82d] px-[18px] py-[12px] text-[0.95rem] font-[650] text-[#162114] no-underline shadow-[0_10px_28px_rgba(87,171,37,0.18)] transition-[border-color,background-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-y-[-2px] hover:bg-[#8df143] active:translate-y-px"
+              className="yds-pixel-button inline-flex min-h-[46px] items-center border border-[#66af24]/60 bg-[#7ce82d] px-[18px] py-[12px] text-[0.95rem] font-[650] text-[#162114] no-underline transition-[border-color,background-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-y-[-2px] hover:bg-[#8df143] active:translate-y-px"
               href="https://apps.apple.com/kr/app/%EB%84%A4%EB%AA%A8%EB%8D%B0%EB%AF%B9/id6757725643"
               rel="noreferrer"
               target="_blank"
@@ -112,7 +109,7 @@ export default function NemodemicPage() {
               App Store
             </a>
             <a
-              className="rounded-pill inline-flex min-h-[46px] items-center border border-[#66af24]/60 bg-[#7ce82d] px-[18px] py-[12px] text-[0.95rem] font-[650] text-[#162114] no-underline shadow-[0_10px_28px_rgba(87,171,37,0.18)] transition-[border-color,background-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-y-[-2px] hover:bg-[#8df143] active:translate-y-px"
+              className="yds-pixel-button inline-flex min-h-[46px] items-center border border-[#66af24]/60 bg-[#7ce82d] px-[18px] py-[12px] text-[0.95rem] font-[650] text-[#162114] no-underline transition-[border-color,background-color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] hover:translate-y-[-2px] hover:bg-[#8df143] active:translate-y-px"
               href="https://play.google.com/store/apps/details?id=kr.yurim.nemodemic"
               rel="noreferrer"
               target="_blank"
@@ -164,7 +161,7 @@ export default function NemodemicPage() {
               height={874}
               className="block w-full rounded-sm"
             />
-            <figcaption className="text-ink-muted mt-[12px] font-mono text-[0.75rem]">
+            <figcaption className="text-ink-muted mt-[12px] font-mono text-[0.875rem]">
               {screenshot.label}
             </figcaption>
           </figure>
@@ -199,7 +196,7 @@ export default function NemodemicPage() {
             rel="noreferrer"
             target="_blank"
           >
-            <span className="dark:text-sea-deep font-mono text-[0.76rem] font-[650] text-[#4d741e]">
+            <span className="dark:text-sea-deep font-mono text-[0.875rem] font-[650] text-[#4d741e]">
               {link.label}
             </span>
             <strong className="text-ink max-w-[260px] text-[clamp(1.25rem,2vw,1.6rem)] leading-[1.15] font-[560]">

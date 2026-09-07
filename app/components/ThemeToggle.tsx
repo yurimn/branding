@@ -6,8 +6,10 @@ type Theme = "light" | "dark";
 
 function getPreferredTheme(): Theme {
   if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem("theme");
-  if (stored === "light" || stored === "dark") return stored;
+  try {
+    const stored = window.localStorage.getItem("theme");
+    if (stored === "light" || stored === "dark") return stored;
+  } catch {}
   return window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
@@ -26,26 +28,40 @@ export function ThemeToggle() {
     const initialTheme = getPreferredTheme();
     setTheme(initialTheme);
     applyTheme(initialTheme);
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    function syncTheme() {
+      const next = getPreferredTheme();
+      setTheme(next);
+      applyTheme(next);
+    }
+    media.addEventListener("change", syncTheme);
+    window.addEventListener("storage", syncTheme);
+    return () => {
+      media.removeEventListener("change", syncTheme);
+      window.removeEventListener("storage", syncTheme);
+    };
   }, []);
 
   function toggleTheme() {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
-    window.localStorage.setItem("theme", nextTheme);
+    try {
+      window.localStorage.setItem("theme", nextTheme);
+    } catch {}
     applyTheme(nextTheme);
   }
 
   return (
     <button
       type="button"
-      className="rounded-pill border-sea-line/55 bg-surface/36 hover:border-sea-deep/35 hover:bg-sea-glass/55 text-ink-soft relative inline-flex h-[32px] w-[58px] items-center border p-[3px] backdrop-blur-[18px] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] active:translate-y-px"
+      className="rounded-pill border-sea-line/55 bg-surface/36 hover:border-sea-deep/35 hover:bg-sea-glass/55 text-ink-soft relative inline-flex h-[44px] w-[64px] items-center border p-[3px] backdrop-blur-[18px] transition-[background-color,border-color,color,transform] duration-[160ms] ease-[var(--ease-yoonseul)] active:translate-y-px"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       aria-checked={theme === "dark"}
       role="switch"
     >
       <span
-        className="rounded-pill bg-surface shadow-yoonseul-soft text-ink absolute top-[3px] left-[3px] grid h-[24px] w-[24px] place-items-center transition-transform duration-[180ms] ease-[var(--ease-yoonseul)] data-[theme=dark]:translate-x-[26px]"
+        className="rounded-pill bg-surface shadow-yoonseul-soft text-ink absolute top-[9px] left-[6px] grid h-[24px] w-[24px] place-items-center transition-transform duration-[180ms] ease-[var(--ease-yoonseul)] data-[theme=dark]:translate-x-[26px]"
         data-theme={theme}
       >
         {theme === "dark" ? (

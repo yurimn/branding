@@ -1,7 +1,7 @@
 @utility yds-page-shell {
   position: relative;
   overflow: clip;
-  background: var(--color-canvas);
+  background: transparent;
   color: var(--color-ink);
 }
 
@@ -35,4 +35,142 @@
   background:
     linear-gradient(135deg, rgba(32, 57, 54, 0.52), rgba(16, 24, 23, 0.18)),
     rgba(16, 24, 23, 0.28);
+}
+@utility yds-pixel-button {
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--color-sea-line);
+  font-family: var(--font-mono);
+
+  &:hover {
+    box-shadow: 4px 4px 0 var(--color-sea-line);
+  }
+
+  &:active {
+    box-shadow: 1px 1px 0 var(--color-sea-line);
+  }
+}
+
+@utility yds-pixel-label {
+  border-radius: 2px;
+  border-style: dashed;
+}
+
+@utility yds-pixel-card {
+  border-left-width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-sea-glass) 35%, transparent),
+    transparent
+  );
+
+  background-color: transparent;
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &[data-interactive="true"]:hover .yds-project-cta svg {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-sea-glass) 28%,
+        transparent
+      );
+      border-left-color: color-mix(
+        in srgb,
+        var(--color-sea-deep) 18%,
+        var(--color-sea-line)
+      );
+    }
+  }
+
+  &:focus-within {
+    background-color: color-mix(
+      in srgb,
+      var(--color-sea-glass) 28%,
+      transparent
+    );
+    border-left-color: color-mix(
+      in srgb,
+      var(--color-sea-deep) 18%,
+      var(--color-sea-line)
+    );
+  }
+}
+
+@utility yds-project-cta {
+  & svg {
+    transition: transform var(--duration-fast) var(--ease-yoonseul);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:focus-visible svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+@utility yds-site-preview {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-sea-glass) 45%,
+        var(--color-surface)
+      );
+      border-color: color-mix(
+        in srgb,
+        var(--color-sea-deep) 25%,
+        var(--color-sea-line)
+      );
+    }
+  }
+
+  & svg {
+    transition: transform var(--duration-fast) var(--ease-yoonseul);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:focus-visible svg {
+      transform: translate(2px, -2px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover svg {
+        transform: translate(2px, -2px);
+      }
+    }
+  }
+}
+
+@utility yds-timeline-item {
+  --timeline-marker-core: var(--color-sea-deep);
+  --timeline-marker-wash: var(--color-sea-glass);
+  --timeline-marker-shadow: 0 0 0 transparent;
+
+  & [data-timeline-marker] svg {
+    filter: drop-shadow(var(--timeline-marker-shadow));
+    transition: filter var(--duration-fast) var(--ease-yoonseul);
+  }
+
+  & [data-timeline-marker] path {
+    transition: fill var(--duration-fast) var(--ease-yoonseul);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:has(> .yds-pixel-card:hover) {
+      --timeline-marker-core: var(--color-sea-glass);
+      --timeline-marker-wash: var(--color-sea-deep);
+      --timeline-marker-shadow: 2px 2px 0 var(--color-sea-line);
+    }
+  }
+
+  &:has(> .yds-pixel-card:focus-within) {
+    --timeline-marker-core: var(--color-sea-glass);
+    --timeline-marker-wash: var(--color-sea-deep);
+    --timeline-marker-shadow: 2px 2px 0 var(--color-sea-line);
+  }
 }

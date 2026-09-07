@@ -26,6 +26,7 @@ export function HomeSnapScroll({
     }
 
     function handleWheel(event: WheelEvent) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (Math.abs(event.deltaY) < WHEEL_THRESHOLD) return;
       if (Date.now() < lockedUntil) {
         event.preventDefault();

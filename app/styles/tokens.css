@@ -12,13 +12,12 @@
   --color-coral-human: #e88673;
   --color-mist: #eef3f1;
 
-  --font-sans:
-    ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter",
-    "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-sans: "Pretendard Variable", "Apple SD Gothic Neo", sans-serif;
+  --font-display: "NeoDunggeunmo", "Pretendard Variable", sans-serif;
   --font-serif: "New York", "Georgia", "Noto Serif KR", serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
 
-  --radius-sm: 8px;
+  --radius-sm: 3px;
   --radius-pill: 999px;
 
   --shadow-yoonseul-soft: 0 10px 24px rgba(23, 76, 82, 0.12);
@@ -39,7 +38,7 @@
   --text-body: 1rem;
   --text-body-large: clamp(1.1rem, 1.8vw, 1.35rem);
   --text-statement: clamp(1.55rem, 3vw, 2.6rem);
-  --text-label: 0.78rem;
+  --text-label: 0.875rem;
 
   --leading-display: 1;
   --leading-title: 1.1;

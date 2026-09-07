@@ -11,7 +11,6 @@ import {
   ProjectCard,
 } from "./TimelineCards";
 import { Timeline, TimelineItem } from "./Timeline";
-import { YoonseulBackground } from "./YoonseulBackground";
 import { landingHero } from "../data/landing";
 import { projects } from "../data/projects";
 import {
@@ -24,9 +23,9 @@ const sectionClass =
   "scroll-mt-[96px] grid grid-cols-[minmax(220px,0.32fr)_minmax(0,1fr)] gap-[56px] border-t border-sea-line/30 py-[80px] max-md:scroll-mt-[84px] max-md:grid-cols-1 max-md:gap-[28px] max-md:py-[40px]";
 const sectionHeaderClass = "sticky top-[88px] self-start max-md:static";
 const sectionNumberClass =
-  "mb-[16px] block font-mono text-[clamp(1.9rem,4.8vw,3.7rem)] font-[720] leading-[0.8] text-sea-deep/15 max-xs:text-[2.35rem]";
+  "mb-[16px] block font-mono text-[clamp(1.9rem,4.8vw,3.7rem)] font-[720] leading-[0.8] text-sea-deep/15 dark:text-sea-deep/25 max-xs:text-[2.35rem]";
 const sectionTitleClass =
-  "mt-[16px] max-w-[300px] text-[clamp(1.85rem,4vw,3.15rem)] font-[720] leading-none text-ink max-md:max-w-[620px] max-xs:text-[clamp(1.72rem,10vw,2.65rem)]";
+  "mt-[16px] max-w-[300px] text-[clamp(2rem,4vw,3rem)] font-normal leading-[1.12] text-ink max-md:max-w-[620px] max-xs:text-[2rem]";
 const sectionCopyClass =
   "mt-[16px] max-w-[280px] text-[0.9rem] leading-[1.68] text-ink-muted max-md:max-w-[560px]";
 
@@ -74,19 +73,21 @@ export function HomePageContent() {
   const heroRef = useRef<HTMLElement | null>(null);
   const firstSectionRef = useRef<HTMLElement | null>(null);
   const projectsSectionRef = useRef<HTMLElement | null>(null);
+
   const featuredProjects = projects.filter((project) => project.featured);
 
   function scrollToProjects() {
     projectsSectionRef.current?.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
       block: "start",
     });
   }
 
   return (
-    <main className="yds-page-shell">
+    <main id="main-content" className="yds-page-shell">
       <HomeSnapScroll firstSectionRef={firstSectionRef} heroRef={heroRef} />
-      <YoonseulBackground />
       <LandingHero
         content={landingHero}
         onCtaClick={scrollToProjects}

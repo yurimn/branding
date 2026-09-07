@@ -1,0 +1,61 @@
+.yoonseul-ocean {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 88% 22%,
+      color-mix(in srgb, var(--color-sea-deep) 12%, transparent),
+      transparent 65%
+    ),
+    var(--color-canvas);
+}
+.yoonseul-ocean canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+.yoonseul-ocean[data-ready="true"] canvas,
+.yoonseul-ocean canvas[data-fallback="true"] {
+  opacity: 1;
+}
+.yds-page-shell {
+  position: relative;
+  z-index: var(--z-content);
+}
+.yds-footer {
+  position: relative;
+  z-index: var(--z-content);
+  border-top: 1px solid var(--color-sea-line);
+  padding-block: 24px;
+  color: var(--color-ink-muted);
+  font-size: var(--text-label);
+}
+.yds-visitors {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+.yds-visitors strong {
+  margin-left: 6px;
+  font-weight: 500;
+  color: var(--color-ink-soft);
+}
+.yds-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  padding: 12px 20px;
+  background: var(--color-surface);
+  transform: translateY(-180%);
+}
+.yds-skip:focus {
+  transform: translateY(0);
+}

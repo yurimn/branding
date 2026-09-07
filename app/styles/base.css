@@ -15,6 +15,8 @@
     line-height: var(--leading-body);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   a {
@@ -52,6 +54,12 @@
     letter-spacing: 0;
   }
 
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-synthesis: none;
+  }
+
   p {
     color: var(--color-ink-soft);
     font-size: var(--text-body);
@@ -70,4 +78,19 @@
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
   }
+}
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NeoDunggeunmo";
+  src: url("/fonts/NeoDunggeunmo.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
