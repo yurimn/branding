@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SitePreview, type SitePreviewData } from "../SitePreview";
 import { roleClass, timelineTitleClass } from "./cardStyles";
 import { TimelineCard } from "./TimelineCard";
 
@@ -7,6 +8,7 @@ type ExperienceTimelineCardProps = {
   company: string;
   role: string;
   summary: string;
+  site?: SitePreviewData;
 };
 
 export function ExperienceTimelineCard({
@@ -14,6 +16,7 @@ export function ExperienceTimelineCard({
   company,
   role,
   summary,
+  site,
 }: ExperienceTimelineCardProps) {
   return (
     <TimelineCard>
@@ -23,6 +26,7 @@ export function ExperienceTimelineCard({
       </div>
       <p className="text-ink-soft max-w-[820px] leading-[1.65]">{summary}</p>
       {children}
+      {site ? <SitePreview site={site} /> : null}
     </TimelineCard>
   );
 }

@@ -74,8 +74,6 @@ export function HomePageContent() {
   const firstSectionRef = useRef<HTMLElement | null>(null);
   const projectsSectionRef = useRef<HTMLElement | null>(null);
 
-  const featuredProjects = projects.filter((project) => project.featured);
-
   function scrollToProjects() {
     projectsSectionRef.current?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -109,6 +107,7 @@ export function HomePageContent() {
                 <EducationTimelineCard
                   program={item.program}
                   school={item.school}
+                  logo={item.logo}
                 />
               </TimelineItem>
             ))}
@@ -129,6 +128,7 @@ export function HomePageContent() {
                   company={item.company}
                   role={item.role}
                   summary={item.summary}
+                  site={item.site}
                 />
               </TimelineItem>
             ))}
@@ -148,6 +148,7 @@ export function HomePageContent() {
                 <AwardTimelineCard
                   organization={award.organization}
                   title={award.title}
+                  paperHref={award.paperHref}
                 />
               </TimelineItem>
             ))}
@@ -156,16 +157,16 @@ export function HomePageContent() {
 
         <HomeSection
           compactBottom
-          copy="작은 아이디어를 실제 스토어와 웹사이트까지 연결합니다."
+          copy="앱과 웹을 만들고, 강의와 대회 문제로 배움을 나눈 기록입니다."
           eyebrow="Projects"
           id="projects-title"
           number="04"
           ref={projectsSectionRef}
           title="Project Archive"
         >
-          <Timeline showLine={false}>
-            {featuredProjects.map((project) => (
-              <TimelineItem key={project.slug} showMarker={false}>
+          <Timeline>
+            {projects.map((project) => (
+              <TimelineItem date={project.period} key={project.slug}>
                 <ProjectCard project={project} titleAs="h3" />
               </TimelineItem>
             ))}
